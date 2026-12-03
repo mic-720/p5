@@ -1,0 +1,8 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    14, Skipped:     0, Total:    14, Duration: 426 ms - Rules.Tests.dll (net10.0)

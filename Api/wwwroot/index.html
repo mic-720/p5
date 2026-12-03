@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Station: Escape Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="title-bar">
+      <h1>Space Station: Escape Protocol</h1>
+      <p class="lead">The power has failed. An astronaut must collect the energy core and reach the emergency escape pod before the moves run out. The server decides every move and keeps the record.</p>
+    </header>
+
+    <section class="controls" aria-label="Session">
+      <button id="new-game" type="button">New mission</button>
+      <label>Session ID <input id="session-id" autocomplete="off" spellcheck="false" size="34"></label>
+      <button id="load-session" type="button">Load session</button>
+    </section>
+
+    <section class="play">
+      <div class="station">
+        <h2>Space station map</h2>
+        <div id="board" class="board" role="grid" aria-label="Space station map"></div>
+      </div>
+      <div class="side">
+        <div class="moves" aria-label="Moves">
+          <button data-direction="north" type="button">&#9650; North</button>
+          <button data-direction="west" type="button">&#9664; West</button>
+          <button data-direction="east" type="button">East &#9654;</button>
+          <button data-direction="south" type="button">&#9660; South</button>
+        </div>
+
+        <section class="mission-control" aria-labelledby="mc-title">
+          <h2 id="mc-title">Mission Control</h2>
+          <button id="hint" type="button">Ask Mission Control</button>
+          <p id="hint-result" class="hint" hidden></p>
+        </section>
+
+        <p id="completion" class="completion" role="status" hidden></p>
+        <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (needs TRAINING_FAILURES=1)</label>
+        <dl id="state" class="state">
+          <dt>Position</dt><dd data-field="position">-</dd>
+          <dt>Moves remaining</dt><dd data-field="movesRemaining">-</dd>
+          <dt>Score</dt><dd data-field="score">-</dd>
+          <dt>Energy cores collected</dt><dd data-field="collected">-</dd>
+          <dt>Status</dt><dd data-field="status">-</dd>
+        </dl>
+        <p id="busy" class="busy" hidden>Waiting for the server...</p>
+        <p id="error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

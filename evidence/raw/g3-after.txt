@@ -1,0 +1,3 @@
+  ok   G3: page title is "Ancient Temple Escape" (got "Ancient Temple Escape")
+  ok   G3: heading is "Ancient Temple Escape" (got "Ancient Temple Escape")
+PASS G3 theme check

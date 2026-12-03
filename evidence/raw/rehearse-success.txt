@@ -1,0 +1,56 @@
+source: /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
+build: dotnet build /tmp/w5b-03frks9l/src/Academy.slnx -c Release (log: /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/data/game.db
+hint server: simulated model mode 'success' on port 47721
+api: http://127.0.0.1:56083 (database /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/data/game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:56083
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/4188938884c74eb98556bb04517d6160 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/4188938884c74eb98556bb04517d6160 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/4188938884c74eb98556bb04517d6160 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/4188938884c74eb98556bb04517d6160 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/4188938884c74eb98556bb04517d6160 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+PASS HTTP integration tests (session 4188938884c74eb98556bb04517d6160)
+tests exit 0
+  ok   hint: hint returns 200
+  ok   hint: source is model (mode success)
+  ok   hint: direction is permitted from stored (1,0): east (forged (2,1) would give north)
+  ok   hint: requestId present
+  ok   hint: W3.07 envelope: hint.action is a move, explanation 1-160 units
+  ok   hint: hint did not change stored state (GET equals East envelope)
+  ok   browser: New game shows (0,0)
+  ok   browser: East renders (1,0), five moves, score 0
+  ok   browser: South shows ILLEGAL_ACTION with a request ID (ILLEGAL_ACTION: Move rejected; confirmed state is unchanged. (request req-0be6c39d2776))
+  ok   browser: display unchanged after the rejected South
+  ok   browser: independent GET unchanged after the rejected South
+  ok   browser: hint source model (Hint (model): east - Simulated model: east moves you closer to the treasure.)
+  ok   browser: hint did not move the player
+  ok   browser: East, South, South: won with score 10 at (2,2)
+  ok   browser: subsequent GET agrees: won, score 10
+  ok   browser: Load session shows the same confirmed state
+PASS browser checks
+api: http://127.0.0.1:56083 (database /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/data/game.db)
+  ok   restart: GET 4c8cfa2c94b0457286d16db565a74d7d equals the last confirmed state
+PASS rehearsal, hint mode success; summary /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/rehearsal.json

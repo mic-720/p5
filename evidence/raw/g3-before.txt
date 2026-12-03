@@ -1,0 +1,3 @@
+  FAIL G3: page title is "Ancient Temple Escape" (got "Academy treasure hunt")
+  FAIL G3: heading is "Ancient Temple Escape" (got "Academy treasure hunt")
+FAIL G3 theme check: 2 check(s) failed

@@ -1,0 +1,25 @@
+workspace: /home/satyam-kumar/p5-baseline-j8zp/space-before2
+  ok   G1: game is won with score 10 (status=won, score=10)
+  ok   G1: a completion message (#completion) is visible
+  ok   G1: all move controls disabled (still enabled: none)
+  ok   G1: move after completion: 409 GAME_COMPLETE (got 409 GAME_COMPLETE)
+  ok   G1: stored state unchanged after the rejected move after completion
+PASS G1 completed-game check
+completed-game exit=0
+  ok   G2: before reload: East moved the explorer to (1,0)
+  ok   G2: after reload without re-entering the ID: position (1,0), moves 5
+  ok   G2: hint unavailable shows a clear message in the hint area (visible=true, text="The explorer guide is unavailable right now. Your game is unchanged.")
+  ok   G2: game state unchanged after the hint failure
+PASS G2 check
+g2-reload-and-hint-unavailable exit=0
+  FAIL G3: page title is "Space Station: Escape Protocol" (got "Ancient Temple Escape")
+  FAIL G3: heading is "Space Station: Escape Protocol" (got "Ancient Temple Escape")
+  FAIL G3: hint button is labelled for Mission Control (got "Hint")
+  FAIL G3: astronaut at start (0,0) (got "null")
+  FAIL G3: energy core at (2,0) (got "null")
+  FAIL G3: space station barrier at (1,1) (got "null")
+  FAIL G3: emergency escape pod at (2,2) (got "null")
+  FAIL G3: astronaut reached the energy core cell (2,0)
+  ok   G3: score is 10 after collecting the energy core (got "10")
+FAIL G3 theme check: 8 check(s) failed
+g3-theme exit=1

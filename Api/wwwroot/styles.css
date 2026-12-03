@@ -1,0 +1,78 @@
+/* Space Station theme: dark space, blue and cyan lighting, pixel-art tiles (G3).
+   Presentation only: no rule, API field or board data is defined here. */
+:root {
+  font-family: ui-monospace, "Courier New", monospace;
+  color: #d9faff;
+  background-color: #050b18;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #ffffff 40%, transparent 41%),
+    radial-gradient(1px 1px at 58% 9%, #9fdfff 40%, transparent 41%),
+    radial-gradient(1px 1px at 83% 37%, #ffffff 40%, transparent 41%),
+    radial-gradient(1px 1px at 27% 72%, #9fdfff 40%, transparent 41%),
+    radial-gradient(1px 1px at 71% 84%, #ffffff 40%, transparent 41%),
+    radial-gradient(ellipse at top, #12305a 0%, #050b18 60%);
+  min-height: 100vh;
+}
+main { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+
+.title-bar {
+  border: 3px solid #27d8ff;
+  box-shadow: 0 0 0 3px #050b18, 0 0 18px #1aa9d6;
+  background: #071729;
+  padding: .75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+h1 { color: #27d8ff; font-size: 1.5rem; letter-spacing: .08em; margin: 0 0 .5rem; text-shadow: 0 0 8px #1aa9d6; }
+h2 { color: #9fdfff; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .5rem; }
+.lead { color: #9fb9d4; margin: 0; line-height: 1.5; }
+
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.play { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+
+/* The map: a 3x3 grid with a glowing station frame. */
+.station { background: #071729; border: 2px solid #1d4f78; padding: .75rem; box-shadow: 0 0 14px #0b3b63; }
+.board { display: grid; grid-template-columns: repeat(3, 80px); grid-template-rows: repeat(3, 80px); gap: 4px; }
+.cell {
+  display: flex; align-items: center; justify-content: center;
+  background: #0c2038; border: 2px solid #1d3f63;
+  box-shadow: inset 0 0 10px #061427;
+  position: relative;
+}
+.cell svg { width: 60px; height: 60px; image-rendering: pixelated; }
+
+/* Space station barrier: grey metal with amber hazard stripes. */
+.cell.barrier {
+  background: repeating-linear-gradient(45deg, #3a3f48 0 8px, #f0b429 8px 14px);
+  border-color: #6b717c;
+}
+/* Energy core: a soft cyan glow behind the sprite. */
+.cell.energy-core { box-shadow: inset 0 0 22px #1aa9d6, 0 0 12px #1aa9d6; }
+/* Escape pod: the goal, with a bright cyan frame. */
+.cell.escape-pod { border-color: #27d8ff; box-shadow: inset 0 0 16px #0b5f80, 0 0 14px #27d8ff; }
+/* Astronaut: the current position. */
+.cell.astronaut { background: #123d66; border-color: #9fdfff; }
+
+.side { flex: 1 1 260px; min-width: 240px; }
+.moves { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; margin-bottom: .75rem; }
+
+button {
+  padding: .45rem .8rem; border: 2px solid #27d8ff; background: #0b2a46; color: #d9faff;
+  border-radius: 0; font: inherit; cursor: pointer; box-shadow: 0 3px 0 #0b5f80;
+}
+button:hover:not(:disabled) { background: #123d66; }
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0b5f80; }
+button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+/* Mission Control: the hint panel. Advice only; it never moves the astronaut. */
+.mission-control { border: 2px dashed #27d8ff; background: #071729; padding: .75rem; margin: .75rem 0; }
+.mission-control button { width: 100%; }
+
+.state { display: grid; grid-template-columns: auto auto; gap: .25rem 1rem; }
+.state dt { font-weight: 700; color: #9fdfff; }
+.state dd { margin: 0; }
+
+.hint { background: #0b3345; border-left: 4px solid #27d8ff; padding: .5rem; margin: .5rem 0 0; }
+.completion { background: #062a33; border: 2px solid #27d8ff; color: #9ff5ff; padding: .5rem; font-weight: 700; box-shadow: 0 0 12px #1aa9d6; }
+.error { color: #ffb4a8; background: #3d1420; border: 2px solid #ff6b5c; padding: .5rem; }
+.busy { color: #9fb9d4; }
+.fail { display: block; margin: .5rem 0; font-size: .9rem; color: #9fb9d4; }

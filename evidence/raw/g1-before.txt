@@ -1,0 +1,6 @@
+  ok   G1: game is won with score 10 (status=won, score=10)
+  FAIL G1: a completion message (#completion) is visible
+  FAIL G1: all move controls disabled (still enabled: north, east, south, west)
+  ok   G1: move after completion: 409 GAME_COMPLETE (got 409 GAME_COMPLETE)
+  ok   G1: stored state unchanged after the rejected move after completion
+FAIL G1 completed-game check: 2 check(s) failed
