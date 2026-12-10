@@ -1,0 +1,22 @@
+source: <home>/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
+build: dotnet build /tmp/w5b-re85p_nh/src/Academy.slnx -c Release (log: <home>/p5-telemetry-1/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: <home>/p5-telemetry-1/data/game.db
+hint server: simulated model mode 'success' on port 55755
+api: http://127.0.0.1:34471 (database <home>/p5-telemetry-1/data/game.db)
+accepted action: 200; injected failure: 500 SAVE_FAILED
+requestId of the failed action: req-ac293f9e6cff
+GET after failure: {"position": {"x": 1, "y": 0}, "movesRemaining": 5, "score": 0, "collected": [], "status": "playing"}
+  ok   record with this requestId reached the data source
+  ok   status 500
+  ok   outcome rejected
+  ok   traceId present
+  ok   stored state unchanged (F02)
+evidence: <home>/p5-telemetry-1/api.log, <home>/p5-telemetry-1/action-spans.jsonl, <home>/p5-telemetry-1/grafana-query.json (grafana-datasource)
+PASS request-filtered data-source check
+Grafana: http://127.0.0.1:59583/d/academy-w5-hints?var-request_id=req-ac293f9e6cff&from=now-15m&to=now
+  (dashboard 'Hint request evidence'; type a Request ID in the textbox, last 15 minutes)
+Browser: http://127.0.0.1:34471/ (start, East, tick Fail next save, East; correlate that request ID)
+Running. Record the view, then stop with Ctrl+C.
+
+Stopping (Ctrl+C) ...
+removed own containers (pod academy-w5-tel-074d6def)

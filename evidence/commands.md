@@ -45,3 +45,28 @@ Run with `PATH="$HOME/.dotnet:$PATH"`, `W5_PACKAGE=<SENG-2026-main>/w05-dotnet-a
 | 22 | run.py rehearse --hint-mode timeout | 0 | raw/space-rehearse-timeout.txt |
 | 23 | dotnet test Rules.Tests | 0 | raw/space-rules-test.txt (14 passed) |
 | 24 | screenshots via Playwright (start and won states) | 0 | raw/g3-space-start.png, raw/g3-space-won.png |
+
+## Round 4: release drill and telemetry (P5 Friday)
+
+Release workspace prepared in a fresh folder, in the order the brief requires. Retained storage kept at each step.
+
+| # | Step | Result |
+|---|---|---|
+| 25 | release.py init (checkpoint) | exit 0 |
+| 26 | release.py pipeline (known-good, unchanged checkpoint) | PASS, image known-good-a8e99ddb2b1e |
+| 27 | release.py select + sync + check (known-good) | PASS |
+| 28 | copy G1-G3 browser files into release source; commit | 3 files changed |
+| 29 | release.py pipeline (candidate) | PASS, image known-good-866ea7af8052 |
+| 30 | release.py select + sync + check (candidate) | PASS |
+| 31 | restore: select + sync + check (known-good) | PASS, same retained volume |
+| 32 | final: select + sync + check (candidate) | PASS |
+| 33 | browser checks G1, G2, G3 against deployed candidate URL | 3 PASS |
+| 34 | run.py telemetry (request-filtered data-source check) | PASS (5 of 5) |
+| 35 | Grafana dashboard for the failed request ID, screenshot | evidence/raw/grafana-request-view.png (record: status 500, outcome rejected, traceId present) |
+| 36 | release.py stop on both release workspaces | retained storage kept |
+
+Notes:
+- The first release attempt selected the candidate before the known-good image. That made the
+  migration image the candidate's. It was kept as a record and superseded by the correct-order run.
+- The release label in the supplied source is "known-good", so health output cannot tell the two images apart.
+- Sync is a local reconcile, not Argo CD; the classroom GitOps remote is facilitator-supplied and pending.

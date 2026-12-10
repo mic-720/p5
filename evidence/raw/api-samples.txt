@@ -1,0 +1,59 @@
+# Real responses captured from a local serve run (hint mode success). Session IDs differ per run.
+
+## POST /api/sessions
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 22:43:54 GMT
+Server: Kestrel
+Location: /api/sessions/6c3a7983d6ba4ed0bf61ee999f60f4cf
+Transfer-Encoding: chunked
+X-Request-Id: req-ed60af7617e3
+X-Lab-Release: known-good
+X-Lab-Environment: local-rehearsal
+
+{"sessionId":"6c3a7983d6ba4ed0bf61ee999f60f4cf","boardId":"reference","state":{"position":{"x":0,"y":0},"movesRemaining":6,"score":0,"collected":[],"status":"playing"},"id":"6c3a7983d6ba4ed0bf61ee999f60f4cf"}
+
+## POST /api/sessions/{id}/actions (East)
+{"sessionId":"96262d06391e4f43ae55c9b20ff5bdf0","boardId":"reference","state":{"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"},"id":"96262d06391e4f43ae55c9b20ff5bdf0"}
+
+## POST /api/sessions/{id}/actions (South into wall at 1,1 after East? rejected sample: wall from (1,0) south is (1,1))
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 22:43:54 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-b351d457537d
+X-Lab-Release: known-good
+X-Lab-Environment: local-rehearsal
+
+{"code":"ILLEGAL_ACTION","message":"Move rejected; confirmed state is unchanged.","requestId":"req-b351d457537d"}
+
+## POST /api/sessions/{id}/actions (malformed)
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 22:43:54 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-65cadb3042ff
+X-Lab-Release: known-good
+X-Lab-Environment: local-rehearsal
+
+{"code":"INVALID_REQUEST","message":"Expected { \u0022type\u0022: \u0022move\u0022, \u0022direction\u0022: \u0022north|east|south|west\u0022 }.","requestId":"req-65cadb3042ff"}
+
+## GET /api/sessions/{id}
+{"sessionId":"96262d06391e4f43ae55c9b20ff5bdf0","boardId":"reference","state":{"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"},"id":"96262d06391e4f43ae55c9b20ff5bdf0"}
+
+## POST /api/sessions/{id}/hint
+{"hint":{"action":{"type":"move","direction":"east"},"explanation":"Simulated model: east moves you closer to the treasure."},"source":"model","requestId":"req-17d439f998b3"}
+
+## GET /health
+HTTP/1.1 200 OK
+Content-Length: 7
+Content-Type: text/plain; charset=utf-8
+Date: Thu, 10 Dec 2026 22:43:54 GMT
+Server: Kestrel
+X-Request-Id: req-112975f63166
+X-Lab-Release: known-good
+X-Lab-Environment: local-rehearsal
+
+Healthy

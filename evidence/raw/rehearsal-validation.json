@@ -1,0 +1,33 @@
+{
+  "workspace": "<home>/p5-validation-1",
+  "hintMode": "validation",
+  "liveModel": false,
+  "httpTestsExit": 0,
+  "hintPassed": true,
+  "hintEvidence": {
+    "sessionId": "09ec70d8031243de8e8d72a004ee7259",
+    "hint": {
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "east"
+        },
+        "explanation": "Fallback (simulated model answer failed validation): east is the first permitted direction in N, E, S, W order."
+      },
+      "source": "fallback",
+      "requestId": "req-bde8eb17f780"
+    },
+    "stateAfterHint": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    }
+  },
+  "browserPassed": true,
+  "retainedAfterRestart": true
+}

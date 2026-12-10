@@ -1,0 +1,8 @@
+health release: known-good
+  ok   prior session be14e1a3eb284b50bbd01250b46e6480 equals the retained envelope
+  ok   create 201
+  ok   East 200, x=1, five moves
+  ok   GET agrees with East
+  ok   hint 200, legal direction (east, source fallback)
+  ok   hint did not change state
+PASS functional check through http://127.0.0.1:33057 (record <home>/p5-release-2/checks/check-004.json)

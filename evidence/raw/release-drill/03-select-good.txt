@@ -1,0 +1,2 @@
+configuration commit acb031218820468ffd9a2bcb5f27d6d2877b615d selects localhost/academy-w5-api:known-good-a8e99ddb2b1e (source commit a8e99ddb2b1eeec937f4b7b1622eff576cb675b1)
+Selection alone does not deploy it: run release.py sync.

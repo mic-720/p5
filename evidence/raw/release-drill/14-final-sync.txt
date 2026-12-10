@@ -1,0 +1,14 @@
+init container: localhost/academy-w5-api:known-good-a8e99ddb2b1e --migrate (volume academy-w5-rel-00f1cfc4-data)
+  No pending migrations. Applied: 20261010222958_InitialSessions / Database: /data/game.db
+LOCAL RECONCILE (not Argo CD): Recreate on this machine
+configuration revision 4abfc79b6b57d28cccbbddd45b4333960ca9a6ea; image localhost/academy-w5-api:known-good-866ea7af8052
+runtime image ID dc7cf5bb3521c339ef5826d9aeb5e21c404549515e35612753ad7aea2a1c7380; ready True; health release known-good
+deployment record: <home>/p5-release-2/deployments/deployment-004.json
+health release: known-good
+  ok   prior session be14e1a3eb284b50bbd01250b46e6480 equals the retained envelope
+  ok   create 201
+  ok   East 200, x=1, five moves
+  ok   GET agrees with East
+  ok   hint 200, legal direction (east, source fallback)
+  ok   hint did not change state
+PASS functional check through http://127.0.0.1:33057 (record <home>/p5-release-2/checks/check-007.json)
