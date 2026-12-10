@@ -1,4 +1,4 @@
-workspace: /home/satyam-kumar/p5-baseline-j8zp/space-before2
+workspace: <home>/p5-baseline-j8zp/space-before2
   ok   G1: game is won with score 10 (status=won, score=10)
   ok   G1: a completion message (#completion) is visible
   ok   G1: all move controls disabled (still enabled: none)

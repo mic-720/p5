@@ -1,8 +1,8 @@
-source: /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
-build: dotnet build /tmp/w5b-gfi5zr8i/src/Academy.slnx -c Release (log: /home/satyam-kumar/p5-baseline-j8zp/after-test/build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/p5-baseline-j8zp/after-test/data/game.db
+source: <home>/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
+build: dotnet build /tmp/w5b-gfi5zr8i/src/Academy.slnx -c Release (log: <home>/p5-baseline-j8zp/after-test/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: <home>/p5-baseline-j8zp/after-test/data/game.db
 hint server: simulated model mode 'success' on port 47819
-api: http://127.0.0.1:59057 (database /home/satyam-kumar/p5-baseline-j8zp/after-test/data/game.db)
+api: http://127.0.0.1:59057 (database <home>/p5-baseline-j8zp/after-test/data/game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:59057
   ok   create returns 201
@@ -34,4 +34,4 @@ Testing http://127.0.0.1:59057
   ok   GET after SAVE_FAILED keeps every confirmed field
 PASS HTTP integration tests (session 9d25682223414424859d61b7b10eb248)
 tests exit 0
-PASS run.py test (workspace /home/satyam-kumar/p5-baseline-j8zp/after-test)
+PASS run.py test (workspace <home>/p5-baseline-j8zp/after-test)

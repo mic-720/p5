@@ -1,8 +1,8 @@
-source: /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
-build: dotnet build /tmp/w5b-03frks9l/src/Academy.slnx -c Release (log: /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/data/game.db
+source: <home>/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
+build: dotnet build /tmp/w5b-03frks9l/src/Academy.slnx -c Release (log: <home>/p5-baseline-j8zp/rehearse-success/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: <home>/p5-baseline-j8zp/rehearse-success/data/game.db
 hint server: simulated model mode 'success' on port 47721
-api: http://127.0.0.1:56083 (database /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/data/game.db)
+api: http://127.0.0.1:56083 (database <home>/p5-baseline-j8zp/rehearse-success/data/game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:56083
   ok   create returns 201
@@ -51,6 +51,6 @@ tests exit 0
   ok   browser: subsequent GET agrees: won, score 10
   ok   browser: Load session shows the same confirmed state
 PASS browser checks
-api: http://127.0.0.1:56083 (database /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/data/game.db)
+api: http://127.0.0.1:56083 (database <home>/p5-baseline-j8zp/rehearse-success/data/game.db)
   ok   restart: GET 4c8cfa2c94b0457286d16db565a74d7d equals the last confirmed state
-PASS rehearsal, hint mode success; summary /home/satyam-kumar/p5-baseline-j8zp/rehearse-success/rehearsal.json
+PASS rehearsal, hint mode success; summary <home>/p5-baseline-j8zp/rehearse-success/rehearsal.json

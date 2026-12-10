@@ -1,8 +1,8 @@
-source: /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
-build: dotnet build /tmp/w5b-9d99t_cs/src/Academy.slnx -c Release (log: /home/satyam-kumar/p5-baseline-j8zp/after2-timeout/build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/p5-baseline-j8zp/after2-timeout/data/game.db
+source: <home>/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
+build: dotnet build /tmp/w5b-9d99t_cs/src/Academy.slnx -c Release (log: <home>/p5-baseline-j8zp/after2-timeout/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: <home>/p5-baseline-j8zp/after2-timeout/data/game.db
 hint server: simulated model mode 'timeout' on port 42451
-api: http://127.0.0.1:51899 (database /home/satyam-kumar/p5-baseline-j8zp/after2-timeout/data/game.db)
+api: http://127.0.0.1:51899 (database <home>/p5-baseline-j8zp/after2-timeout/data/game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:51899
   ok   create returns 201
@@ -51,6 +51,6 @@ tests exit 0
   ok   browser: subsequent GET agrees: won, score 10
   ok   browser: Load session shows the same confirmed state
 PASS browser checks
-api: http://127.0.0.1:51899 (database /home/satyam-kumar/p5-baseline-j8zp/after2-timeout/data/game.db)
+api: http://127.0.0.1:51899 (database <home>/p5-baseline-j8zp/after2-timeout/data/game.db)
   ok   restart: GET 9f7a4a5f6818409cae84a5db6af07801 equals the last confirmed state
-PASS rehearsal, hint mode timeout; summary /home/satyam-kumar/p5-baseline-j8zp/after2-timeout/rehearsal.json
+PASS rehearsal, hint mode timeout; summary <home>/p5-baseline-j8zp/after2-timeout/rehearsal.json
