@@ -14,12 +14,35 @@ Sample lines are copied from the raw logs in `evidence/raw/`.
 | 6 | Review, source commit, pipeline/image identity, configuration revision, ready Service action; restore known-good | `release.py init`, `pipeline` (x2), `select`, `sync`, `check` (x6); browser checks on the deployed URL | 0 for all steps | known-good image `localhost/academy-w5-api:known-good-a8e99ddb2b1e` (source commit `a8e99ddb2b1e…`, unchanged checkpoint); candidate image `localhost/academy-w5-api:known-good-866ea7af8052` (source commit `866ea7af8052…`, with G1-G3); `runtime image ID ...; ready True`; restore: `image localhost/academy-w5-api:known-good-a8e99ddb2b1e`, same volume; final: candidate selected; `PASS G1/G2/G3` on the deployed URL | raw/release-drill/ (all release steps, numbered 01-16; see commands.md, Round 4) | **Local reconcile, not Argo CD**: the classroom GitOps remote, Kubernetes cluster and Argo CD connection are facilitator-supplied and pending. **Independent review decision is NOT recorded yet** (a second learner must review the diff). The release label in the supplied source is "known-good" for both images, so health output cannot tell them apart. The first attempt selected the candidate before the known-good image (migration image recorded as the candidate's); it was kept as a record and superseded by the correct-order run. |
 | 7 | This index, limitations and revisit plan | this file; `evidence/project-plan.md`; `evidence/commands.md` | n/a | n/a | evidence/evidence-index.md, handover.md, project-plan.md, commands.md | See the limitations column and the open items below. |
 
+### Criterion 4: hint judgements (learner-recorded, success mode)
+
+The hint text and position are copied from screenshots. The three answers and the comment are the learner's own judgements and must be filled in by the learner.
+
+| # | Position and moves left | Hint given (as shown) | Fit | Permitted | Relevant | Comment |
+|---|---|---|---|---|---|---|
+| 1 | (0,0), 6 moves | "east – Simulated model: east moves you closer to the treasure." |yes: the start, and east is the first step toward the treasure  | yes: (1,0) is open| yes: the explanation is accurate and doesn't promise a win| says "treasure", which doesn't match the Space Station theme|
+| 2 | (2,1), 3 moves, relic collected | "south – Simulated model: south moves you closer to the exit." | yes: one step from the exit, relic already collected| yes: the exit is open once the relic is collected| yes: "closer to the exit" is accurate| fits well|
+| 3 | (0,1), 5 moves | "north – Simulated model: north moves you closer to the treasure." | yes: north is a valid route toward the treasure, though not the only good move| yes: (0,0) is open | yes: moving north does bring you closer to the treasure| the explanation is correct but generic; the hint model gives the same kind of answer each time |
+
+Session IDs: hint 1 `bc1320d66f234699b542b061576974d6`; hint 2 `e5220e3f38d14308817ce6c72f9815fb`; hint 3 `a35d2a0c5afc40d9b595a46fc30f1dce`. Screenshots are in the learner's own record; not yet copied into `evidence/raw/`.
+
 ## Open items (cannot be completed by the tool; a learner must do them)
 
 - [ ] Three human usefulness judgements on hints (criterion 4).
 - [ ] Independent review of the owned diff by a second learner, with the review decision recorded (criterion 6).
-- [ ] Manual Grafana view opened by the learner (criterion 5; a screenshot exists).
-- [ ] Manual stop and restart of `run.py serve` with the same session ID (criterion 3).
+- [x] Manual Grafana view opened by the learner (criterion 5). Learner-run, telemetry session `telemetry`: request ID `req-009efc9d34f6`, status 500, outcome rejected, traceId `d8a0d2cd80a1e789251cbd8d919f8c3f`, job `academy-w5-actions`, span status Error. Screenshot: `evidence/raw/grafana-manual-view.png` (Last 30 minutes, dashboard "Hint request evidence").
+- [x] Manual stop and restart of `run.py serve` with the same session ID (criterion 3). Learner-run, `serve --hint-mode success` on the same workspace. Session ID `3b660e90c1124c66a12456b279ccda35`.
+
+  | Field | Before restart (after two East moves) | After restart (Load session) |
+  |---|---|---|
+  | Session ID | `3b660e90c1124c66a12456b279ccda35` | same |
+  | Position | (2,0) | (2,0) |
+  | Moves remaining | 4 | 4 |
+  | Score | 10 | 10 |
+  | Energy cores collected | t1 | t1 |
+  | Status | playing | playing |
+
+  The terminal printed `Reusing retained database … restart/data/game.db` on the second start, so the same database was used. Screenshots: `evidence/raw/restart-01-new-game.png` (start, (0,0), 6 moves), `restart-02-after-east.png` ((1,0), 5 moves), `restart-03-after-east-east.png` ((2,0), 4 moves, score 10), `restart-04-after-restart.png` (after restart, same values). Result: all fields match, yes.
 - [ ] Individual demonstration: each learner explains the request path and their own diff (see the P5 brief).
 - [ ] Owner names replaced in `project-plan.md`.
 

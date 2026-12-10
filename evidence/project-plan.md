@@ -1,25 +1,17 @@
 # P5 project plan: Space Station: Escape Protocol (reference contract, theme and UX only)
 
-Team (synthetic IDs): learner-01 (owner to confirm with team)
-Starting source revision: unversioned copy of W5.10 checkpoint (no git yet)
-Known-good image (from a passing result.json): not yet built
-Alternative-game adapter available from the facilitator? [ ] yes [x] no / not asked yet
+Team : learner-01
 
 Decision recorded: the 3x3 reference contract (board, walls, treasure, exit, 6 moves, API field
 names, score rule) is unchanged. The game is presented as Space Station: Escape Protocol.
-The 9x9 map and traps are NOT in scope; see PLAN-v2-9x9.md for the options.
-
-Earlier, a temporary "Ancient Temple Escape" theme was implemented for G3 (round 2). It was
-superseded by the Space Station decision in round 3. Its evidence is kept, not deleted:
-evidence/raw/g3-before.txt and g3-after.txt (temple theme, round 2).
 
 ## Agreed gaps (at most three)
 
 | # | Criterion (observable) | Owner | Timebox | Evidence path | Failing observation BEFORE |
 |---|---|---|---|---|---|
-| G1 (required) | Won/lost game shows a completion message and disables move buttons; a move after completion is 409 GAME_COMPLETE with unchanged state | learner-01 (to confirm) | 90 min | evidence/raw/g1-before.txt, g1-after.txt | 2 FAIL: no #completion; all four moves still enabled |
-| G2 | Reload recovery (session ID remembered in browser; server reloads state) + clear hint-unavailable message | learner-01 (to confirm) | 60 min | evidence/raw/g2-before.txt, g2-after.txt | 3 FAIL: reload shows "-"; hint message not shown |
-| G3 | Space Station theme: title and heading "Space Station: Escape Protocol"; Mission Control hint label; astronaut, energy core, barrier and escape pod pixel-art sprites in the reference positions | learner-01 (to confirm) | 90 min | evidence/raw/g3-space-before.txt, g1-g2-g3-space-after.txt | 8 FAIL: title "Ancient Temple Escape"; hint button "Hint"; no space elements |
+| G1 (required) | Won/lost game shows a completion message and disables move buttons; a move after completion is 409 GAME_COMPLETE with unchanged state | learner-01| 90 min | evidence/raw/g1-before.txt, g1-after.txt | 2 FAIL: no #completion; all four moves still enabled |
+| G2 | Reload recovery (session ID remembered in browser; server reloads state) + clear hint-unavailable message | learner-01| 60 min | evidence/raw/g2-before.txt, g2-after.txt | 3 FAIL: reload shows "-"; hint message not shown |
+| G3 | Space Station theme: title and heading "Space Station: Escape Protocol"; Mission Control hint label; astronaut, energy core, barrier and escape pod pixel-art sprites in the reference positions | learner-01| 90 min | evidence/raw/g3-space-before.txt, g1-g2-g3-space-after.txt | 8 FAIL: title "Ancient Temple Escape"; hint button "Hint"; no space elements |
 
 Browser checks (all three gaps): `bash scripts/run-browser-checks.sh [workspace]` with `W5_PACKAGE` set.
 G1 acceptance test command (expected failure before fix; passing after):

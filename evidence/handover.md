@@ -159,12 +159,12 @@ The screenshot is [raw/grafana-request-view.png](raw/grafana-request-view.png).
 
 ## 11. Limitations and follow-up owners
 
-| Limitation | Owner (to confirm) | Next step |
+| Limitation | Owner  | Next step |
 |---|---|---|
 | Release sync is local, not Argo CD | facilitator | Run `sync` against the classroom remote when it is available. |
 | Hint explanations say "treasure" and "exit" (supplied hint server) | team, with facilitator | Decide whether to change the supplied hint server text. |
 | Release label is `known-good` for both images | team | Set the label from the candidate build if the course allows it. |
-| Human usefulness judgements on hints not recorded | learner-01 (to confirm) | Rate three hints and record them in the evidence index. |
-| Independent review of the owned diff not recorded | second learner (to be named) | Review the three browser files and record the decision. |
-| Manual Grafana view and manual serve restart not recorded | learner-01 (to confirm) | Do both and add them to the evidence index. |
-| Public repo history contains a personal path in an early commit | learner-01 (to confirm) | Decide whether to rewrite history; see project notes. |
+| Human usefulness judgements on hints not recorded | learner-01 | Rate three hints and record them in the evidence index. |
+| Independent review of the owned diff not recorded | second learner | Review the three browser files and record the decision. |
+| Manual Grafana view and manual serve restart not recorded | learner-01  | Do both and add them to the evidence index. |
+| Public repo history contains a personal path in an early commit | learner-01  | Decide whether to rewrite history; see project notes. |
