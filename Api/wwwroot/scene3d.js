@@ -22,6 +22,7 @@ const COLOURS = {
   pod: 0xdfe8f5,
   podGlow: 0x7dff8a,
   reject: 0xff4d5a,
+  impact: 0xff8a2a,
   suit: 0xe9eef7,
   visor: 0x0b1a33,
   pack: 0x59606e,
@@ -99,6 +100,13 @@ export function initScene(canvas) {
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(canvas);
 
   /** Frames the whole board: the distance grows with the board size and narrows with the viewport. */
+  // Camera shake and astronaut recoil are cosmetic only. They never change the board position.
+  const IMPACT_MS = 130;
+  let camBase = null;
+  let shake = null;
+  let impacts = 0;
+  let shakes = 0;
+
   function fitCamera() {
     if (!world) return;
     const { centre, size } = world;
@@ -106,6 +114,7 @@ export function initScene(canvas) {
     const fit = span / (2 * Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect));
     camera.position.set(centre.x + fit * 0.36, fit * 0.85 + 1.2, centre.z + fit * 0.62);
     camera.lookAt(centre.x, 0, centre.z);
+    camBase = camera.position.clone();
     // Shadows cover the whole board, from a light placed above and to the side of it.
     sun.target.position.set(centre.x, 0, centre.z);
     sun.position.set(centre.x + 5, 12, centre.z + 4);
@@ -289,10 +298,31 @@ export function initScene(canvas) {
     scene.add(ring);
   }
 
-  /** A short red ring on the astronaut's tile: the server refused the move, so nothing changed. */
-  function flashRejected() {
-    if (!explorer.visible) return;
-    wave(explorer.position.x, explorer.position.z, COLOURS.reject, 420, 0.6);
+  /**
+   * The server refused a move (dx, dy is the attempted step). A boundary hit flashes at the edge; a barrier
+   * hit flashes on the barrier's cell. Once per call: the caller sends one call per rejected action.
+   * Reduced motion keeps the static flash and drops the shake, tilt and particles.
+   */
+  function impact(dx, dy, kind) {
+    if (!explorer.visible || !world) return false;
+    const now = performance.now();
+    const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ex = explorer.position.x;
+    const ez = explorer.position.z;
+    const px = kind === 'boundary' ? ex + dx * 0.5 : ex + dx;
+    const pz = kind === 'boundary' ? ez + dy * 0.5 : ez + dy;
+    wave(px, pz, COLOURS.reject, 380, reduced ? 0 : 0.8);
+    if (!reduced) burst(px, 0.3, pz, COLOURS.impact, 18);
+    impacts += 1;
+    canvas.dataset.impacts = String(impacts);
+    canvas.dataset.impactKind = kind;
+    if (!reduced) {
+      shake = { until: now + IMPACT_MS, length: IMPACT_MS };
+      explorer.userData.impact = { at: now, dx, dy };
+      shakes += 1;
+      canvas.dataset.shakes = String(shakes);
+    }
+    return true;
   }
 
   /** Win: the pod lifts, its beacons pulse and green rings spread out. */
@@ -397,6 +427,12 @@ export function initScene(canvas) {
       parts.chest.emissiveIntensity = react < 1 ? 1.1 + 2.4 * (1 - react) : 1.1;
       parts.visorLight.material.emissiveIntensity = 0.7 + Math.sin(t * 2) * 0.15;
       explorer.rotation.y = Math.sin(t * 0.7) * 0.05;
+      // Recoil: a brief lean away from the wall. The position is not changed.
+      const hit = parts.impact;
+      const k = hit ? (now - hit.at) / 260 : 1;
+      const lean = hit && k < 1 ? Math.sin(k * Math.PI) * 0.16 : 0;
+      explorer.rotation.x = hit && k < 1 ? -hit.dy * lean : 0;
+      explorer.rotation.z = hit && k < 1 ? hit.dx * lean : 0;
       // On a win the astronaut shrinks into the pod; a new mission brings it back to full size.
       const boardScale = status === 'won' ? 0.02 : ASTRONAUT_SCALE;
       explorer.scale.setScalar(explorer.scale.x + (boardScale - explorer.scale.x) * 0.06);
@@ -415,6 +451,20 @@ export function initScene(canvas) {
         effects.splice(i, 1);
       }
     }
+    // Camera shake: a short jitter around the framed position, fading out over IMPACT_MS.
+    if (camBase && shake) {
+      if (now < shake.until) {
+        const amp = 0.07 * ((shake.until - now) / shake.length);
+        camera.position.set(
+          camBase.x + Math.sin(now * 0.13) * amp,
+          camBase.y + Math.cos(now * 0.17) * amp * 0.5,
+          camBase.z + Math.sin(now * 0.21) * amp,
+        );
+      } else {
+        camera.position.copy(camBase);
+        shake = null;
+      }
+    }
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -422,7 +472,9 @@ export function initScene(canvas) {
 
   canvas.dataset.ready = '1';
   resize();
-  return { update, flashRejected };
+  canvas.dataset.impacts = '0';
+  canvas.dataset.shakes = '0';
+  return { update, impact };
 }
 
 /** A 64px diagonal hazard stripe, used on the barrier bands. Made once per scene. */

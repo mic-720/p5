@@ -1,0 +1,36 @@
+  ok   AM: minimap starts at the astronaut position (0,0)
+  ok   AM: minimap shows one energy core before collection
+  ok   AM: minimap paints the astronaut cell white (rgb 255,255,255)
+  ok   AM: Mission Control speaks the start message on a new mission
+  ok   AM: start sound plays on a new mission
+  ok   AM: East moves the astronaut to (1,0)
+  ok   AM: minimap follows the move to (1,0)
+  ok   AM: a move plays the move sound
+  ok   AM: a plain move is silent
+  ok   AM: South into the barrier leaves the astronaut at (1,0)
+  ok   AM: the server rejects the blocked move (ILLEGAL_ACTION)
+  ok   AM: a blocked move plays the blocked sound
+  ok   AM: Mission Control speaks the blocked message once
+  ok   AM: the caption shows the blocked message
+  ok   AM: East moves the astronaut onto the energy core (2,0)
+  ok   AM: minimap reports 0 cores after collection
+  ok   AM: collecting the core plays the core sound
+  ok   AM: Mission Control speaks "Energy core secured." once
+  ok   AM: the caption shows the core message
+  ok   AM: the mission is won by the server
+  ok   AM: the win plays the win sound
+  ok   AM: Mission Control speaks the completion message once
+  ok   AM: each speech cancels the one before it (no overlapping voices)
+  ok   AM: the Stop voice button cancels speech
+  ok   AM: with voice off, a new mission does not speak
+  ok   AM: with voice off, the caption still shows the start message
+  ok   AM: voice off is saved in this browser
+  ok   AM: the voice setting survives a reload
+  ok   AM: mute all is saved in this browser
+  ok   AM: mute all survives a reload
+  ok   AM: the game is still on the Classic board after reloads
+  ok   AM: without speech, the game still plays (East moves to (1,0))
+  ok   AM: without speech, the caption still shows Mission Control messages
+  ok   AM: without speech, there are no page errors
+  ok   AM: no page errors in the stubbed-speech run
+AM: all checks passed

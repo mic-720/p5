@@ -1,0 +1,58 @@
+  ok   CF: new mission starts at (0,0) with 6 moves and score 0 ((0,0), 6, 0)
+  ok   CF: west boundary: the server refuses the move (ILLEGAL_ACTION)
+  ok   CF: west boundary: position (0,0), moves 6, score 0 unchanged
+  ok   CF: west boundary: exactly one sound (1)
+  ok   CF: west boundary: the sound is the impact sound (impact)
+  ok   CF: west boundary: exactly one 3D impact (1)
+  ok   CF: west boundary: exactly one camera shake (1)
+  ok   CF: west boundary: the 3D impact is a boundary (boundary)
+  ok   CF: west boundary: HUD note says "Boundary reached!" (got "Boundary reached!")
+  ok   CF: north boundary: the server refuses the move (ILLEGAL_ACTION)
+  ok   CF: north boundary: position (0,0), moves 6, score 0 unchanged
+  ok   CF: north boundary: exactly one sound (1)
+  ok   CF: north boundary: the sound is the impact sound (impact)
+  ok   CF: north boundary: exactly one 3D impact (1)
+  ok   CF: north boundary: exactly one camera shake (1)
+  ok   CF: north boundary: the 3D impact is a boundary (boundary)
+  ok   CF: north boundary: HUD note says "Boundary reached!" (got "Boundary reached!")
+  ok   CF: two South moves reach (0,2)
+  ok   CF: south boundary: the server refuses the move (ILLEGAL_ACTION)
+  ok   CF: south boundary: position (0,2), moves 4, score 0 unchanged
+  ok   CF: south boundary: exactly one sound (1)
+  ok   CF: south boundary: the sound is the impact sound (impact)
+  ok   CF: south boundary: exactly one 3D impact (1)
+  ok   CF: south boundary: exactly one camera shake (1)
+  ok   CF: south boundary: the 3D impact is a boundary (boundary)
+  ok   CF: south boundary: HUD note says "Boundary reached!" (got "Boundary reached!")
+  ok   CF: two East moves reach (2,2)
+  ok   CF: east boundary: the server refuses the move (ILLEGAL_ACTION)
+  ok   CF: east boundary: position (2,2), moves 2, score 0 unchanged
+  ok   CF: east boundary: exactly one sound (1)
+  ok   CF: east boundary: the sound is the impact sound (impact)
+  ok   CF: east boundary: exactly one 3D impact (1)
+  ok   CF: east boundary: exactly one camera shake (1)
+  ok   CF: east boundary: the 3D impact is a boundary (boundary)
+  ok   CF: east boundary: HUD note says "Boundary reached!" (got "Boundary reached!")
+  ok   CF: North moves to (2,1)
+  ok   CF: barrier (1,1): the server refuses the move (ILLEGAL_ACTION)
+  ok   CF: barrier (1,1): position (2,1), moves 1, score 0 unchanged
+  ok   CF: barrier (1,1): exactly one sound (1)
+  ok   CF: barrier (1,1): the sound is the impact sound (impact)
+  ok   CF: barrier (1,1): exactly one 3D impact (1)
+  ok   CF: barrier (1,1): exactly one camera shake (1)
+  ok   CF: barrier (1,1): the 3D impact is a obstacle (obstacle)
+  ok   CF: barrier (1,1): HUD note says "Obstacle detected!" (got "Obstacle detected!")
+  ok   CF: the Mission Control caption still shows for a refusal
+  ok   CF: cooldown: first reaction fires, the one 200 ms later is suppressed, the one 400 ms later fires (true, false, true)
+  ok   CF: before muting, the sound would be audible (audio unlocked)
+  ok   CF: muted: the refusal still registers one sound event
+  ok   CF: muted: the sound is reported as not audible
+  FAIL CF: muted: the HUD note still shows
+  ok   CF: no page errors
+  ok   CF: reduced motion: no camera shake
+  ok   CF: reduced motion: the flash still happens (one impact)
+  ok   CF: reduced motion: the sound still happens (one event)
+  ok   CF: reduced motion: the HUD note still shows
+  ok   CF: reduced motion: the astronaut stays at (0,0)
+  ok   CF: reduced motion: no page errors
+CF: 1 check(s) failed

@@ -33,11 +33,16 @@
       <div class="station">
         <canvas id="scene3d" class="scene" role="img" aria-label="3D view of the space station: the astronaut, barrier, energy core and escape pod" data-ready="0"></canvas>
         <div id="outcome" class="outcome" role="status" hidden></div>
+        <p id="impact-note" class="impact-note" role="status" aria-live="polite" hidden></p>
         <p id="scene-note" class="scene-note" hidden>The 3D view needs WebGL, which this browser does not provide. The 2D map shows the same state.</p>
         <div class="map-2d">
           <button id="toggle-2d" class="toggle" type="button" hidden>Show 2D map</button>
           <div id="board" class="board" role="grid" aria-label="Space station map" hidden></div>
         </div>
+        <figure class="minimap">
+          <canvas id="minimap" width="240" height="240" role="img" aria-label="Station minimap"></canvas>
+          <figcaption>Station map</figcaption>
+        </figure>
       </div>
       <div class="moves" aria-label="Moves">
         <button data-direction="north" type="button">&#9650; North</button>
@@ -70,7 +75,16 @@
         <h2 id="mc-title">Mission Control</h2>
         <button id="hint" type="button">Ask Mission Control</button>
         <p id="hint-result" class="hint" hidden></p>
+        <p id="caption" class="caption" role="status" aria-live="polite" hidden></p>
       </section>
+
+      <details class="sound-panel">
+        <summary>Sound</summary>
+        <label>Master <input id="vol-master" type="range" min="0" max="100" step="5"></label>
+        <label>Sound effects <input id="vol-sfx" type="range" min="0" max="100" step="5"></label>
+        <label><input id="mute-all" type="checkbox"> Mute all</label>
+        <p class="sound-note">Sound starts after your first click or key press. Settings are kept in this browser only.</p>
+      </details>
 
       <section class="info keys">
         <h2>Controls</h2>

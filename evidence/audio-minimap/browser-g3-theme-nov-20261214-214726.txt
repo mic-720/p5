@@ -1,0 +1,10 @@
+  ok   G3: page title is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: heading is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: hint button is labelled for Mission Control (got "Ask Mission Control")
+  ok   G3: astronaut at start (0,0) (got "astronaut")
+  ok   G3: energy core at (2,0) (got "energy-core")
+  ok   G3: space station barrier at (1,1) (got "barrier")
+  ok   G3: emergency escape pod at (2,2) (got "escape-pod")
+  ok   G3: astronaut reached the energy core cell (2,0)
+  ok   G3: score is 10 after collecting the energy core (got "10")
+PASS G3 theme check
