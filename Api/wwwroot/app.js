@@ -1,6 +1,10 @@
 // Supplied page logic: renders confirmed state only. Busy/error is UI state, separate from
 // the game's playing/won/lost status. No automatic state-changing retries.
 import { getBoard, createSession, loadSession, sendAction, requestHint } from './client.js';
+import { unlockAudio, playSound, getAudioSettings, setAudioSettings } from './sound.js';
+import { eventsFor, announce } from './mission-control.js';
+import { drawMinimap } from './minimap.js';
+import { reportCollision } from './collision.js';
 
 const $ = (selector) => document.querySelector(selector);
 let board = null;
@@ -180,6 +184,7 @@ function render() {
     ? `Mission complete. Final score ${s.score}.`
     : s?.status === 'lost' ? 'Mission failed. Out of moves. Choose New mission to try again.' : '';
   try { scene3d?.update(board, s); } catch { /* the 2D map still shows the same state */ }
+  drawMinimap($('#minimap'), board, s);
 }
 
 let busy = false;
@@ -211,32 +216,58 @@ function showError(error) {
   box.textContent = `${error.code ?? 'ERROR'}: ${error.message}` + (error.requestId ? ` (request ${error.requestId})` : '');
 }
 
+/**
+ * Sound and Mission Control, driven only by server-confirmed changes. A new mission announces its start.
+ * A loaded session is silent: nothing about it is new to the player.
+ */
+function notify(before, after, { created = false, blocked = false, silent = false, direction, message } = {}) {
+  if (silent) return;
+  const caption = $('#caption');
+  if (blocked) {
+    // The refused move: one collision reaction (sound, 3D impact, HUD note), and the Mission Control caption.
+    reportCollision({ direction, message, scene: scene3d, note: $('#impact-note') });
+    announce('blocked', { captionElement: caption });
+    return;
+  }
+  if (!after) return;
+  if (!created && before && before.sessionId !== after.sessionId) return;
+  const events = created ? ['start'] : eventsFor(before, after);
+  const moved = !!before && (before.state.position.x !== after.state.position.x || before.state.position.y !== after.state.position.y);
+  const bigEvent = events.some((key) => key === 'core' || key === 'won' || key === 'lost');
+  if (moved && !bigEvent && !created) playSound('move');
+  // Several events from one action: each plays its sound; the last caption shown is the most important one.
+  const ordered = events.includes('lowMoves') ? ['lowMoves', ...events.filter((key) => key !== 'lowMoves')] : events;
+  for (const key of ordered) announce(key, { captionElement: caption });
+}
+
 /** Runs one request; confirmed state is assigned only after the awaited request succeeds. */
-async function perform(work) {
+async function perform(work, options = {}) {
   setBusy(true);
   showError(null);
+  const before = confirmed;
   try {
     const envelope = await work();
     await boardFor(envelope.boardId);
     confirmed = envelope;
     rememberSessionId(confirmed.sessionId);
+    notify(before, confirmed, options);
   } catch (error) {
     showError(error); // recoverable: the previous confirmed state stays on screen
-    if (error.code === 'ILLEGAL_ACTION') { try { scene3d?.flashRejected(); } catch { /* visual only */ } }
+    if (error.code === 'ILLEGAL_ACTION') notify(before, null, { blocked: true, direction: options.direction, message: error.message });
   } finally {
     setBusy(false);
     render();
   }
 }
 
-$('#new-game').addEventListener('click', () => perform(() => createSession($('#board-select').value, $('#difficulty-select').value)));
-$('#load-session').addEventListener('click', () => perform(() => loadSession($('#session-id').value.trim())));
+$('#new-game').addEventListener('click', () => perform(() => createSession($('#board-select').value, $('#difficulty-select').value), { created: true }));
+$('#load-session').addEventListener('click', () => perform(() => loadSession($('#session-id').value.trim()), { silent: true }));
 for (const button of document.querySelectorAll('[data-direction]')) {
   button.addEventListener('click', () => {
     if (!confirmed) { showError({ code: 'NO_SESSION', message: 'Choose New game or Load session first.' }); return; }
     const fail = $('#fail-next').checked;
     $('#fail-next').checked = false; // the failure hook applies to one request only
-    perform(() => sendAction(confirmed.sessionId, button.dataset.direction, fail));
+    perform(() => sendAction(confirmed.sessionId, button.dataset.direction, fail), { direction: button.dataset.direction });
   });
 }
 
@@ -318,6 +349,19 @@ document.addEventListener('keydown', (event) => {
   pressFlash(button);
   button.click();
 });
+
+// ---- Sound settings: browser preferences only. They never change game state. ----
+// Browsers block audio until the player interacts, so the first click or key press unlocks it.
+for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, unlockAudio, true);
+{
+  const settings = getAudioSettings();
+  $('#vol-master').value = String(settings.master);
+  $('#vol-sfx').value = String(settings.sfx);
+  $('#mute-all').checked = settings.muted;
+}
+$('#vol-master').addEventListener('input', (e) => setAudioSettings({ master: Number(e.target.value) }));
+$('#vol-sfx').addEventListener('input', (e) => setAudioSettings({ sfx: Number(e.target.value) }));
+$('#mute-all').addEventListener('change', (e) => setAudioSettings({ muted: e.target.checked }));
 
 // Ambient motion pauses while the tab is in the background.
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('idle', document.hidden));

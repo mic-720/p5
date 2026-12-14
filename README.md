@@ -57,6 +57,9 @@ database is kept). Use a new workspace path for a fresh database.
 - Modes: **Classic Mission** (3×3 official reference board), **Training Mission** (6×6 practice board, 24 moves) and
   **Expedition** (a new seeded 9×9 map each time, Easy, Medium or Hard).
 - The 3D station is the main view. **Show 2D map** shows the same state as a flat grid.
+- The **station minimap** (top right of the 3D view) shows the astronaut, the energy core and the escape pod, from the server's confirmed state.
+- **Collisions:** a refused move into a wall or the edge of the station gives a short camera shake, a red-orange impact flash, a small lean of the astronaut, an impact sound and a HUD note ("Boundary reached!" or "Obstacle detected!"). The server decides the refusal; nothing changes for a refused move. Reduced motion turns off the shake and lean.
+- **Sound** (in the HUD, collapsed by default): sound effects for moves, blocks, cores and the end of a mission. Each Mission Control message also appears as a caption. Sound starts after your first click or key press. You can set the master and effects volume, and mute all. The settings are kept in this browser only.
 - **Ask Mission Control** (the Hint button) asks for one permitted move. A hint never moves you.
 - Win: reach the escape pod after collecting the energy core (East, East, South, South gives score 10).
 - Lose: run out of moves.
@@ -75,6 +78,8 @@ Run each command from the `p5-academy-game` folder.
 | Browser checks G1, G2, G3 | `bash scripts/run-browser-checks.sh` | three `PASS` lines, exit 0 |
 | Visual environment (V1) | `W5_BROWSER_DIR="$W5_PACKAGE/browser" node browser-tests/v1-environment.mjs http://127.0.0.1:<port>` | `V1: all checks passed`, exit 0 |
 | Procedural maps (Expedition) | `node api-tests/expedition.mjs http://127.0.0.1:<port>` | `PASS EXP check`, exit 0 |
+| Minimap, sound and captions | `W5_BROWSER_DIR="$W5_PACKAGE/browser" node browser-tests/audio-minimap.mjs http://127.0.0.1:<port>` | `AM: all checks passed`, exit 0 |
+| Collision feedback | `W5_BROWSER_DIR="$W5_PACKAGE/browser" node browser-tests/collision-feedback.mjs http://127.0.0.1:<port>` | `CF: all checks passed`, exit 0 |
 
 Each `--workspace` must be a new path. The tool refuses to reuse a folder that already has data.
 

@@ -1,0 +1,10 @@
+source: /home/satyam-kumar/Desktop/SENG-2026-main/w05-dotnet-application-development/p5-academy-game
+build: dotnet build /tmp/w5b-a_4_lp7p/src/Academy.slnx -c Release (log: /home/satyam-kumar/p5-am-shot2-215107/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/p5-am-shot2-215107/data/game.db
+hint server: simulated model mode 'success' on port 60131
+api: http://127.0.0.1:5107 (database /home/satyam-kumar/p5-am-shot2-215107/data/game.db)
+Created new database /home/satyam-kumar/p5-am-shot2-215107/data/game.db
+Open http://127.0.0.1:5107/ in the browser (hint mode success; TRAINING_FAILURES=1).
+Serving. Stop with Ctrl+C, then repeat the same command to reload a retained session.
+
+Stopping (Ctrl+C) ...

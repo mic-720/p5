@@ -192,3 +192,34 @@ kbd { display: inline-block; min-width: 1.4em; text-align: center; padding: 1px 
 .mission-info { margin-bottom: 6px; }
 .moves-meter { height: 8px; background: #0a1d33; border: 1px solid var(--line); }
 .moves-meter span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #1aa9d6, #27d8ff); box-shadow: 0 0 8px #27d8ff; transition: width .35s ease; }
+
+/* Station minimap: a small top-down view in the corner of the 3D station panel. */
+.minimap {
+  position: absolute; top: 12px; right: 12px; z-index: 2; margin: 0;
+  width: clamp(96px, 17%, 160px); padding: 6px; background: rgba(5, 6, 15, .85); border: 1px solid var(--line);
+}
+.minimap canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+.minimap figcaption { font-size: .7rem; color: #9fb9d4; text-align: center; margin-top: 4px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* Mission Control caption: the written version of each spoken message. */
+.caption { margin: .5rem 0 0; font-size: .85rem; color: #d9faff; border-left: 4px solid #27d8ff; padding: .35rem .5rem; background: #071729; }
+.caption[hidden] { display: none; }
+
+/* Sound and voice settings (browser only). */
+.sound-panel { margin-top: .75rem; border: 1px solid var(--line); padding: .5rem .6rem; font-size: .85rem; color: #9fb9d4; }
+.sound-panel summary { cursor: pointer; color: #9fdfff; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.sound-panel label { display: flex; align-items: center; gap: .5rem; margin-top: .4rem; }
+.sound-panel input[type="range"] { flex: 1 1 auto; }
+.sound-panel button { margin-top: .5rem; font-size: .8rem; padding: .3rem .6rem; }
+.sound-note { margin: .5rem 0 0; font-size: .75rem; color: #7f96b3; }
+
+/* Collision feedback: a short HUD note when the server refuses a move into a wall or a boundary. */
+.impact-note {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; margin: 0;
+  padding: .35rem .8rem; font-size: .85rem; letter-spacing: .05em; text-transform: uppercase;
+  color: #ffe2c2; background: rgba(61, 20, 20, .9); border: 2px solid #ff8a2a; white-space: nowrap;
+  animation: impact-pop .22s ease-out;
+}
+.impact-note[hidden] { display: none; }
+@keyframes impact-pop { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .impact-note { animation: none; } }

@@ -1,0 +1,6 @@
+  ok   E3: expedition draws 81 tiles (got 81)
+  ok   E3: 3D view reports 9x9
+  ok   E3: map name is shown (text="Expedition medium | seed 4766145345297253657 | shortest 21 | budget 25")
+  ok   E3: after reload the same session is restored
+  ok   E3: after reload the same 9x9 map is restored
+PASS E3 check

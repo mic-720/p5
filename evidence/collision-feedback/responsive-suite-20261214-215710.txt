@@ -1,0 +1,47 @@
+browser: Chrome 158.0.8127.88
+== desktop-1920x1080
+  info viewport 1920x1080; board box 1468x848 at (10,80); HUD scrolls inside its panel: false; smallest text 12px
+  ok   no horizontal overflow (scroll width 1920, viewport 1920)
+  ok   the 3D board is rendered at a usable size
+  ok   the board starts within the first screen, inside the width
+  ok   no overlapping panels
+  ok   smallest text is 12px (at least 12px)
+  ok   the right arrow key moves the astronaut ((0,0) -> (1,0))
+  ok   no page errors
+== laptop-1366x768
+  info viewport 1366x768; board box 1035x536 at (10,80); HUD scrolls inside its panel: true; smallest text 12px
+  ok   no horizontal overflow (scroll width 1366, viewport 1366)
+  ok   the 3D board is rendered at a usable size
+  ok   the board starts within the first screen, inside the width
+  ok   no overlapping panels
+  ok   smallest text is 12px (at least 12px)
+  ok   the right arrow key moves the astronaut ((0,0) -> (1,0))
+  ok   no page errors
+== tablet-portrait-820x1180
+  info viewport 820x1180; board box 800x736 at (10,126); HUD scrolls inside its panel: false; smallest text 12px
+  ok   no horizontal overflow (scroll width 820, viewport 820)
+  ok   the 3D board is rendered at a usable size
+  ok   the board starts within the first screen, inside the width
+  ok   no overlapping panels
+  ok   smallest text is 12px (at least 12px)
+  ok   tapping East moves the astronaut ((0,0) -> (1,0))
+  ok   no page errors
+== tablet-landscape-1180x820
+  info viewport 1180x820; board box 890x588 at (10,80); HUD scrolls inside its panel: true; smallest text 12px
+  ok   no horizontal overflow (scroll width 1180, viewport 1180)
+  ok   the 3D board is rendered at a usable size
+  ok   the board starts within the first screen, inside the width
+  ok   no overlapping panels
+  ok   smallest text is 12px (at least 12px)
+  ok   tapping East moves the astronaut ((0,0) -> (1,0))
+  ok   no page errors
+== mobile-390x844
+  info viewport 390x844; board box 370x527 at (10,217); HUD scrolls inside its panel: false; smallest text 12px
+  ok   no horizontal overflow (scroll width 390, viewport 390)
+  ok   the 3D board is rendered at a usable size
+  ok   the board starts within the first screen, inside the width
+  ok   no overlapping panels
+  ok   smallest text is 12px (at least 12px)
+  ok   tapping East moves the astronaut ((0,0) -> (1,0))
+  ok   no page errors
+final responsive: all checks passed

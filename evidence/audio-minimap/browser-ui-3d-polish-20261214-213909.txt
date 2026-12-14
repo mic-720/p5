@@ -1,0 +1,4 @@
+  ok   UI: refused move keeps the 3D astronaut at 0,0 (got 0,0)
+  ok   UI: win shows the completion banner (text="Mission complete. Final score 10.")
+  ok   UI: running out of moves shows the failure banner (text="Mission failed. Out of moves. Choose New mission to try again.")
+PASS UI check

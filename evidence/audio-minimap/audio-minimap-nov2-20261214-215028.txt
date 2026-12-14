@@ -1,0 +1,26 @@
+  ok   AM: minimap starts at the astronaut position (0,0)
+  ok   AM: minimap shows one energy core before collection
+  ok   AM: minimap paints the astronaut cell white (rgb 255,255,255)
+  ok   AM: start sound plays on a new mission
+  ok   AM: the caption shows the start message
+  ok   AM: East moves the astronaut to (1,0)
+  ok   AM: minimap follows the move to (1,0)
+  ok   AM: a move plays the move sound
+  ok   AM: South into the barrier leaves the astronaut at (1,0)
+  ok   AM: the server rejects the blocked move (ILLEGAL_ACTION)
+  ok   AM: a blocked move plays the blocked sound
+  ok   AM: the caption shows the blocked message
+  ok   AM: East moves the astronaut onto the energy core (2,0)
+  ok   AM: minimap reports 0 cores after collection
+  ok   AM: collecting the core plays the core sound
+  ok   AM: the caption shows the core message
+  ok   AM: the mission is won by the server
+  ok   AM: the win plays the win sound
+  ok   AM: the caption shows the completion message
+  ok   AM: mute all is saved in this browser
+  ok   AM: mute all survives a reload
+  ok   AM: the game is still on the Classic board after reload
+  ok   AM: no sound event plays on reload (a restored session is silent)
+  ok   AM: no speech engine was used
+  ok   AM: no page errors
+AM: all checks passed
