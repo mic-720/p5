@@ -1,0 +1,12 @@
+# E2 after (6x6 practice board)
+# workspace: /home/satyam-kumar/p5-e2-after-6etX
+  ok   E2: GET /api/boards/practice-6x6 is 6x6 (status 200)
+  ok   E2: GET /api/boards/reference is still the 3x3 contract board
+  ok   E2: new practice mission draws 36 tiles (got 36)
+  ok   E2: 3D view reports the 6x6 board
+  ok   E2: route wins (status won)
+  ok   E2: 4 moves left after the 20-move route (got 4)
+  ok   E2: score is 45 for the three energy cores (got 45)
+  ok   E2: 3D view shows the win
+PASS E2 check
+exit=0

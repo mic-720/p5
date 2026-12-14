@@ -1,0 +1,30 @@
+# G3 after (changed code)
+# workspace: /home/satyam-kumar/p5-g3-cF34
+  ok   G3: edge move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: The explorer cannot leave the station. No move was spent; your position is unchanged. (request req-78c329d79f24)")
+  ok   G3: edge move keeps the request ID
+  ok   G3: edge move explains in plain language that the explorer cannot leave and no move was spent
+  ok   G3: barrier move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: A barrier blocks that way. No move was spent; your position is unchanged. (request req-ae43dfb6b27b)")
+  ok   G3: barrier move keeps the request ID
+  ok   G3: barrier move names the barrier and says no move was spent
+  ok   G3: blocked move left the explorer at (1,0)
+  ok   G3: save failure shows the error code SAVE_FAILED (text="SAVE_FAILED: The move could not be saved, so your position is unchanged. Try the move again. (request req-c760d7618080)")
+  ok   G3: save failure keeps the request ID
+  ok   G3: save failure explains that the position is unchanged and tells the player to try the move again
+  ok   G3: after the save failure the confirmed position is still (1,0)
+PASS G3 check
+exit=0
+# G1
+  ok   G1: game is won with score 10 (status=won, score=10)
+  ok   G1: a completion message (#completion) is visible
+  ok   G1: all move controls disabled (still enabled: none)
+  ok   G1: move after completion: 409 GAME_COMPLETE (got 409 GAME_COMPLETE)
+  ok   G1: stored state unchanged after the rejected move after completion
+PASS G1 completed-game check
+exit=0
+# G2
+  ok   G2: before reload: East moved the explorer to (1,0)
+  ok   G2: after reload without re-entering the ID: position (1,0), moves 5
+  ok   G2: hint unavailable shows a clear message in the hint area (visible=true, text="Mission Control is unavailable right now. Your game is unchanged.")
+  ok   G2: game state unchanged after the hint failure
+PASS G2 check
+exit=0

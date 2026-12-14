@@ -1,0 +1,82 @@
+## ui-3d-polish
+  ok   UI: refused move keeps the 3D astronaut at 0,0 (got 0,0)
+  ok   UI: win shows the completion banner (text="Mission complete. Final score 10.")
+  ok   UI: running out of moves shows the failure banner (text="Mission failed. Out of moves. Choose New mission to try again.")
+PASS UI check
+exit=0
+## completed-game
+  ok   G1: game is won with score 10 (status=won, score=10)
+  ok   G1: a completion message (#completion) is visible
+  ok   G1: all move controls disabled (still enabled: none)
+  ok   G1: move after completion: 409 GAME_COMPLETE (got 409 GAME_COMPLETE)
+  ok   G1: stored state unchanged after the rejected move after completion
+PASS G1 completed-game check
+exit=0
+## g2-reload-and-hint-unavailable
+  ok   G2: before reload: East moved the explorer to (1,0)
+  ok   G2: after reload without re-entering the ID: position (1,0), moves 5
+  ok   G2: hint unavailable shows a clear message in the hint area (visible=true, text="Mission Control is unavailable right now. Your game is unchanged.")
+  ok   G2: game state unchanged after the hint failure
+PASS G2 check
+exit=0
+## g3-failures
+  ok   G3: edge move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: The explorer cannot leave the station. No move was spent; your position is unchanged. (request req-ca4cdfae05f2)")
+  ok   G3: edge move keeps the request ID
+  ok   G3: edge move explains in plain language that the explorer cannot leave and no move was spent
+  ok   G3: barrier move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: A barrier blocks that way. No move was spent; your position is unchanged. (request req-d7f288cdeac9)")
+  ok   G3: barrier move keeps the request ID
+  ok   G3: barrier move names the barrier and says no move was spent
+  ok   G3: blocked move left the explorer at (1,0)
+  ok   G3: save failure shows the error code SAVE_FAILED (text="SAVE_FAILED: The move could not be saved, so your position is unchanged. Try the move again. (request req-f03448234cf5)")
+  ok   G3: save failure keeps the request ID
+  ok   G3: save failure explains that the position is unchanged and tells the player to try the move again
+  ok   G3: after the save failure the confirmed position is still (1,0)
+PASS G3 check
+exit=0
+## g3-theme
+  ok   G3: page title is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: heading is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: hint button is labelled for Mission Control (got "Ask Mission Control")
+  ok   G3: astronaut at start (0,0) (got "astronaut")
+  ok   G3: energy core at (2,0) (got "energy-core")
+  ok   G3: space station barrier at (1,1) (got "barrier")
+  ok   G3: emergency escape pod at (2,2) (got "escape-pod")
+  ok   G3: astronaut reached the energy core cell (2,0)
+  ok   G3: score is 10 after collecting the energy core (got "10")
+PASS G3 theme check
+exit=0
+## g4-3d-scene
+  ok   G4: 3D canvas is ready (data-ready=1)
+  ok   G4: new mission: astronaut at 0,0 (got 0,0)
+  ok   G4: new mission: one barrier shown (got 1)
+  ok   G4: new mission: energy core visible (got 1)
+  ok   G4: East move: 3D astronaut at 1,0 (got 1,0)
+  ok   G4: collecting the core at 2,0 hides it in 3D (explorer 2,0, visible cores 0)
+  ok   G4: reaching the escape pod sets 3D status won (got won)
+PASS G4 check
+exit=0
+## e2-practice-board
+  ok   E2: GET /api/boards/practice-6x6 is 6x6 (status 200)
+  ok   E2: GET /api/boards/reference is still the 3x3 contract board
+  ok   E2: new practice mission draws 36 tiles (got 36)
+  ok   E2: 3D view reports the 6x6 board
+  ok   E2: route wins (status won)
+  ok   E2: 4 moves left after the 20-move route (got 4)
+  ok   E2: score is 45 for the three energy cores (got 45)
+  ok   E2: 3D view shows the win
+PASS E2 check
+exit=0
+## e3-expedition
+  ok   E3: expedition draws 81 tiles (got 81)
+  ok   E3: 3D view reports 9x9
+  ok   E3: map name is shown (text="Expedition medium | seed 4606610870781067521 | shortest 25 | budget 29")
+  ok   E3: after reload the same session is restored
+  ok   E3: after reload the same 9x9 map is restored
+PASS E3 check
+exit=0
+## expedition API
+  info EXP: hard shortest routes: 30, 22, 25, 31
+  ok   EXP: an unknown difficulty is refused with 400 INVALID_REQUEST
+  ok   EXP: the 3x3 reference board is unchanged
+PASS EXP check
+exit=0

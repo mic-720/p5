@@ -1,0 +1,11 @@
+  ok   V1: planet pixel at (112,280) is bright (rgb 51,79,171); the background layer is painted
+  ok   V1: classic board shows 3x3 (3x3)
+  ok   V1: astronaut starts on (0,0) (0,0)
+  ok   V1: one energy core is shown before the pickup
+  ok   V1: the energy core is removed from the 3D view after the pickup
+  ok   V1: mission reports status "won" (won)
+  ok   V1: training board shows 6x6 (6x6)
+  ok   V1: expedition board shows 9x9 (9x9)
+  ok   V1: expedition astronaut is shown after a new mission
+  FAIL V1: no page errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+V1: 1 check(s) failed

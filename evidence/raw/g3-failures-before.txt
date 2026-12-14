@@ -1,0 +1,18 @@
+# G3 before (current code; failing expected)
+# workspace: /home/satyam-kumar/p5-g3-6s3A
+  FAIL G3: edge move shows the error code EDGE (text="ILLEGAL_ACTION: Move rejected; confirmed state is unchanged. (request req-0fee8d9267a7)")
+  ok   G3: edge move keeps the request ID
+  FAIL G3: edge move explains in plain language that no move was spent
+  FAIL G3: barrier move shows the error code WALL (text="ILLEGAL_ACTION: Move rejected; confirmed state is unchanged. (request req-d0e1b207d30b)")
+  ok   G3: barrier move keeps the request ID
+  FAIL G3: barrier move names the barrier and says no move was spent
+  ok   G3: blocked move left the explorer at (1,0)
+  ok   G3: save failure shows the error code SAVE_FAILED (text="SAVE_FAILED: The session could not be saved; confirmed state is unchanged. (request req-84aff07d2617)")
+  ok   G3: save failure keeps the request ID
+  ok   G3: save failure explains in plain language that the saved position is unchanged
+  ok   G3: after the save failure the confirmed position is still (1,0)
+FAIL G3 check: 4 check(s) failed
+exit=1
+# NOTE: this run used the first assertions (codes EDGE/WALL, which the contract does not return).
+# The test was corrected to the contract code ILLEGAL_ACTION and the 'try the move again' wording before the change.
+# Its failures here are the wording failures that the change fixes.

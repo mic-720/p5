@@ -1,0 +1,12 @@
+# E2 before (no practice board; failing expected)
+# workspace: /home/satyam-kumar/p5-e2-5KF2
+  FAIL E2: GET /api/boards/practice-6x6 is 6x6 (status 404)
+  ok   E2: GET /api/boards/reference is still the 3x3 contract board
+  FAIL E2: new practice mission draws 36 tiles (got 9)
+  FAIL E2: 3D view reports the 6x6 board
+  FAIL E2: route wins (status playing)
+  FAIL E2: 4 moves left after the 20-move route (got 6)
+  FAIL E2: score is 45 for the three energy cores (got 0)
+  FAIL E2: 3D view shows the win
+FAIL E2 check: 7 check(s) failed
+exit=1

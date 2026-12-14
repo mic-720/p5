@@ -34,6 +34,37 @@ public static class ReferenceBoard
         InitialMoves: 6);
 }
 
+/// <summary>
+/// Practice board (enhancement E2): 6x6 with three energy cores (10, 15, 20). The shortest winning route is
+/// 20 moves, so the budget of 24 leaves four moves of slack.
+/// </summary>
+public static class PracticeBoard
+{
+    public const string Id = "practice-6x6";
+
+    public static readonly Board Value = new(
+        Id: Id,
+        Name: "Practice 6x6 station",
+        Width: 6,
+        Height: 6,
+        Start: new Position(0, 0),
+        Walls: [new Position(1, 0), new Position(1, 1), new Position(1, 2), new Position(3, 2), new Position(3, 3), new Position(3, 4), new Position(4, 1)],
+        Treasures: [new Treasure("t1", 5, 0, 10), new Treasure("t2", 2, 5, 15), new Treasure("t3", 4, 3, 20)],
+        Exit: new Position(5, 5),
+        InitialMoves: 24);
+}
+
+/// <summary>The boards this release offers. Only these two IDs are accepted.</summary>
+public static class Boards
+{
+    public static Board? Resolve(string id) => id switch
+    {
+        ReferenceBoard.Id => ReferenceBoard.Value,
+        PracticeBoard.Id => PracticeBoard.Value,
+        _ => Expedition.Resolve(id),
+    };
+}
+
 /// <summary>Rule adapter contract used by the routes. It knows nothing about HTTP or storage.</summary>
 public interface IGameRules
 {

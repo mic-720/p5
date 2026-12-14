@@ -1,3 +1,4 @@
+import { launchOptions } from './launch.mjs';
 // G3 acceptance check (browser): the page is branded as "Space Station: Escape Protocol" and the
 // board shows the space theme elements in the reference positions.
 //
@@ -26,11 +27,11 @@ function check(condition, message) {
   if (!condition) failures += 1;
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 try {
   const page = await browser.newPage();
   await page.goto(base);
-  await page.waitForSelector('.cell');
+  await page.waitForSelector('.cell', { state: 'attached' });
   const idle = () => page.waitForSelector('#busy', { state: 'hidden' });
 
   // Branding

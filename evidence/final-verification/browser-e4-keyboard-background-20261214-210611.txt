@@ -1,0 +1,17 @@
+  ok   E4: D moves east (position (1,0))
+  ok   E4: ArrowRight moves east, collecting the core (position (2,0))
+  ok   E4: S and ArrowDown move south to the pod (position (2,2))
+  ok   E4: the API received east, east, south, south (got ["east","east","south","south"])
+  ok   E4: the win shows the completion message
+  ok   E4: after the win, movement keys send nothing
+  ok   E4: typing in the session box does not move the astronaut
+  ok   E4: an arrow key event is cancelled, so the page does not scroll
+  ok   E4: a repeated key event sends no move
+  ok   E4: fast presses send at most one request per press (sent 1)
+  ok   E4: Training mode accepts S (position (0,1), moves 23)
+  ok   E4: Expedition mode accepts keyboard moves (moves 23 -> 23)
+  ok   E4: the background has nebula and star layers
+  ok   E4: reduced motion stops the background animation (animation: none)
+  ok   E4: the background renders on a mobile viewport
+  FAIL E4: no page or console errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+FAIL E4 check: 1 check(s) failed

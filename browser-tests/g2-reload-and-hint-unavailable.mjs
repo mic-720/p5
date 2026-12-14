@@ -1,3 +1,4 @@
+import { launchOptions } from './launch.mjs';
 // G2 acceptance check (browser):
 //  1. Reloading the page restores the last confirmed game without re-entering the session ID.
 //  2. When the hint service is unavailable (HTTP 503), the page shows a clear message and the
@@ -25,12 +26,12 @@ function check(condition, message) {
   if (!condition) failures += 1;
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 try {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto(base);
-  await page.waitForSelector('.cell');
+  await page.waitForSelector('.cell', { state: 'attached' });
   const idle = () => page.waitForSelector('#busy', { state: 'hidden' });
   const field = (name) => page.locator(`[data-field="${name}"]`).innerText();
 
@@ -42,7 +43,7 @@ try {
   check((await field('position')) === '(1,0)', 'before reload: East moved the explorer to (1,0)');
 
   await page.reload();
-  await page.waitForSelector('.cell');
+  await page.waitForSelector('.cell', { state: 'attached' });
   await page.waitForFunction(() => document.querySelector('[data-field="position"]').innerText !== '-', null, { timeout: 5000 }).catch(() => {});
   const afterReload = { position: await field('position'), moves: await field('movesRemaining') };
   check(afterReload.position === '(1,0)' && afterReload.moves === '5',

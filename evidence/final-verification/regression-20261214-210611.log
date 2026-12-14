@@ -1,0 +1,21 @@
+# final regression 20261214-210611
+10.0.404
+rules-tests exit 0
+http-suite exit 0
+rehearse (http, hints, browser, restart) exit 1
+run-browser-checks.sh (G1 G2 G3 G4 V1) exit 1
+browser completed-game (real GPU, real Chrome) exit 0
+browser g2-reload-and-hint-unavailable (real GPU, real Chrome) exit 0
+browser g3-failures (real GPU, real Chrome) exit 0
+browser g3-theme (real GPU, real Chrome) exit 0
+browser g4-3d-scene (real GPU, real Chrome) exit 0
+browser v1-environment (real GPU, real Chrome) exit 1
+browser e2-practice-board (real GPU, real Chrome) exit 0
+browser e3-expedition (real GPU, real Chrome) exit 0
+browser e4-keyboard-background (real GPU, real Chrome) exit 1
+browser ui-3d-polish (real GPU, real Chrome) exit 0
+browser final-real-browser exit 0
+browser final-responsive exit 0
+expedition api exit 0
+session persistence across restart: same (exit 0)
+DONE

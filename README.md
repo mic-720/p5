@@ -52,8 +52,11 @@ database is kept). Use a new workspace path for a fresh database.
 
 ## Play
 
-- **New game** starts a session. **Load session** loads one by ID.
-- Use the four direction buttons to move.
+- **New mission** starts a session. **Load session** loads one by ID. The page does not start a mission by itself.
+- Move with **W A S D** or the **arrow keys**, or with the four direction buttons. Blocked moves cost nothing.
+- Modes: **Classic Mission** (3×3 official reference board), **Training Mission** (6×6 practice board, 24 moves) and
+  **Expedition** (a new seeded 9×9 map each time, Easy, Medium or Hard).
+- The 3D station is the main view. **Show 2D map** shows the same state as a flat grid.
 - **Ask Mission Control** (the Hint button) asks for one permitted move. A hint never moves you.
 - Win: reach the escape pod after collecting the energy core (East, East, South, South gives score 10).
 - Lose: run out of moves.
@@ -68,8 +71,10 @@ Run each command from the `p5-academy-game` folder.
 |---|---|---|
 | Rules unit tests | `dotnet test Rules.Tests/Rules.Tests.csproj -c Release` | `Passed! ... Total: 14` |
 | HTTP tests | `python3 "$W5_PACKAGE/run.py" test --source "$PWD" --workspace "$W5_ATTEMPT/http"` | `PASS run.py test`, exit 0 |
-| Full rehearsal (browser + hints + restart) | `python3 "$W5_PACKAGE/run.py" rehearse --source "$PWD" --workspace "$W5_ATTEMPT/rehearse" --hint-mode success` | `PASS rehearsal`, exit 0 |
+| Full rehearsal (browser + hints + restart) | `python3 "$W5_PACKAGE/run.py" rehearse --source "$PWD" --workspace "$W5_ATTEMPT/rehearse" --hint-mode success` | `PASS rehearsal`, exit 0 on the classroom-supplied flow; currently exit 1 at the browser step (see Limits) |
 | Browser checks G1, G2, G3 | `bash scripts/run-browser-checks.sh` | three `PASS` lines, exit 0 |
+| Visual environment (V1) | `W5_BROWSER_DIR="$W5_PACKAGE/browser" node browser-tests/v1-environment.mjs http://127.0.0.1:<port>` | `V1: all checks passed`, exit 0 |
+| Procedural maps (Expedition) | `node api-tests/expedition.mjs http://127.0.0.1:<port>` | `PASS EXP check`, exit 0 |
 
 Each `--workspace` must be a new path. The tool refuses to reuse a folder that already has data.
 
@@ -92,7 +97,8 @@ Evidence for each gap is in [evidence/](evidence/).
 | `Api/wwwroot/` | Browser page (HTML, CSS, JavaScript) |
 | `Rules.Tests/` | Unit tests for the rules |
 | `Tests/` | HTTP tests run by `run.py test` |
-| `browser-tests/` | Browser tests for G1, G2, G3 |
+| `browser-tests/` | Browser tests for G1, G2, G3, the 3D view, keyboard and environment (V1) |
+| `api-tests/` | Node HTTP test for the procedural 9×9 maps |
 | `hint-server/` | Simulated hint server |
 | `scripts/` | `run-browser-checks.sh` |
 | `evidence/` | Command record, raw logs and the project plan |
@@ -100,4 +106,6 @@ Evidence for each gap is in [evidence/](evidence/).
 ## Limits
 
 - No live AI model, no credentials, no deployment platform. Hints come from a simulated model.
+- The 3D view was checked in Chrome 158 on a real GPU (AMD Radeon Vega, Mesa driver, hardware acceleration reported active by `chrome://gpu`). The frame rate measured was from an idle page and is not a benchmark. Other GPUs and browsers have not been tested. The headless SwiftShader runs are kept as a separate check. See `evidence/final-verification/README.md`.
+- The supplied `rehearse` script waits for the 2D `.cell` grid to be visible, but the 3D view is the default and the 2D map is hidden. Under this layout that step fails unless the 2D map is shown first. See `evidence/final-verification/README.md`.
 - The release workflow (Podman image, `release.py`) is not run yet. See the project plan.

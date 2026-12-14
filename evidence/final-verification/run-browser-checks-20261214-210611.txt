@@ -1,0 +1,59 @@
+workspace: <home>/p5-final-20261214-210611-checks
+  ok   G1: game is won with score 10 (status=won, score=10)
+  ok   G1: a completion message (#completion) is visible
+  ok   G1: all move controls disabled (still enabled: none)
+  ok   G1: move after completion: 409 GAME_COMPLETE (got 409 GAME_COMPLETE)
+  ok   G1: stored state unchanged after the rejected move after completion
+PASS G1 completed-game check
+completed-game exit=0
+  ok   G2: before reload: East moved the explorer to (1,0)
+  ok   G2: after reload without re-entering the ID: position (1,0), moves 5
+  ok   G2: hint unavailable shows a clear message in the hint area (visible=true, text="Mission Control is unavailable right now. Your game is unchanged.")
+  ok   G2: game state unchanged after the hint failure
+PASS G2 check
+g2-reload-and-hint-unavailable exit=0
+  ok   G3: edge move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: The explorer cannot leave the station. No move was spent; your position is unchanged. (request req-e322edb6dd15)")
+  ok   G3: edge move keeps the request ID
+  ok   G3: edge move explains in plain language that the explorer cannot leave and no move was spent
+  ok   G3: barrier move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: A barrier blocks that way. No move was spent; your position is unchanged. (request req-edbebc19c58d)")
+  ok   G3: barrier move keeps the request ID
+  ok   G3: barrier move names the barrier and says no move was spent
+  ok   G3: blocked move left the explorer at (1,0)
+  ok   G3: save failure shows the error code SAVE_FAILED (text="SAVE_FAILED: The move could not be saved, so your position is unchanged. Try the move again. (request req-8ca6b910a644)")
+  ok   G3: save failure keeps the request ID
+  ok   G3: save failure explains that the position is unchanged and tells the player to try the move again
+  ok   G3: after the save failure the confirmed position is still (1,0)
+PASS G3 check
+g3-failures exit=0
+  ok   G3: page title is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: heading is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: hint button is labelled for Mission Control (got "Ask Mission Control")
+  ok   G3: astronaut at start (0,0) (got "astronaut")
+  ok   G3: energy core at (2,0) (got "energy-core")
+  ok   G3: space station barrier at (1,1) (got "barrier")
+  ok   G3: emergency escape pod at (2,2) (got "escape-pod")
+  ok   G3: astronaut reached the energy core cell (2,0)
+  ok   G3: score is 10 after collecting the energy core (got "10")
+PASS G3 theme check
+g3-theme exit=0
+  ok   G4: 3D canvas is ready (data-ready=1)
+  ok   G4: new mission: astronaut at 0,0 (got 0,0)
+  ok   G4: new mission: one barrier shown (got 1)
+  ok   G4: new mission: energy core visible (got 1)
+  ok   G4: East move: 3D astronaut at 1,0 (got 1,0)
+  ok   G4: collecting the core at 2,0 hides it in 3D (explorer 2,0, visible cores 0)
+  ok   G4: reaching the escape pod sets 3D status won (got won)
+PASS G4 check
+g4-3d-scene exit=0
+  ok   V1: planet pixel at (112,280) is bright (rgb 51,79,171); the background layer is painted
+  ok   V1: classic board shows 3x3 (3x3)
+  ok   V1: astronaut starts on (0,0) (0,0)
+  ok   V1: one energy core is shown before the pickup
+  ok   V1: the energy core is removed from the 3D view after the pickup
+  ok   V1: mission reports status "won" (won)
+  ok   V1: training board shows 6x6 (6x6)
+  ok   V1: expedition board shows 9x9 (9x9)
+  ok   V1: expedition astronaut is shown after a new mission
+  FAIL V1: no page errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+V1: 1 check(s) failed
+v1-environment exit=1

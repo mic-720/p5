@@ -1,0 +1,109 @@
+== v1-environment
+  ok   V1: planet pixel at (112,280) is bright (rgb 52,81,172); the background layer is painted
+  ok   V1: classic board shows 3x3 (3x3)
+  ok   V1: astronaut starts on (0,0) (0,0)
+  ok   V1: one energy core is shown before the pickup
+  ok   V1: the energy core is removed from the 3D view after the pickup
+  ok   V1: mission reports status "won" (won)
+  ok   V1: training board shows 6x6 (6x6)
+  ok   V1: expedition board shows 9x9 (9x9)
+  ok   V1: expedition astronaut is shown after a new mission
+  ok   V1: no page errors
+V1: all checks passed
+exit 0 (v1-environment)
+== e4-keyboard-background
+  ok   E4: D moves east (position (1,0))
+  ok   E4: ArrowRight moves east, collecting the core (position (2,0))
+  ok   E4: S and ArrowDown move south to the pod (position (2,2))
+  ok   E4: the API received east, east, south, south (got ["east","east","south","south"])
+  ok   E4: the win shows the completion message
+  ok   E4: after the win, movement keys send nothing
+  ok   E4: typing in the session box does not move the astronaut
+  ok   E4: an arrow key event is cancelled, so the page does not scroll
+  ok   E4: a repeated key event sends no move
+  ok   E4: fast presses send at most one request per press (sent 1)
+  ok   E4: Training mode accepts S (position (0,1), moves 23)
+  ok   E4: Expedition mode accepts keyboard moves (moves 29 -> 28)
+  ok   E4: the background has nebula and star layers
+  ok   E4: reduced motion stops the background animation (animation: none)
+  ok   E4: the background renders on a mobile viewport
+  ok   E4: no page or console errors
+PASS E4 check
+exit 0 (e4-keyboard-background)
+== ui-3d-polish
+  ok   UI: refused move keeps the 3D astronaut at 0,0 (got 0,0)
+  ok   UI: win shows the completion banner (text="Mission complete. Final score 10.")
+  ok   UI: running out of moves shows the failure banner (text="Mission failed. Out of moves. Choose New mission to try again.")
+PASS UI check
+exit 0 (ui-3d-polish)
+== completed-game
+  ok   G1: game is won with score 10 (status=won, score=10)
+  ok   G1: a completion message (#completion) is visible
+  ok   G1: all move controls disabled (still enabled: none)
+  ok   G1: move after completion: 409 GAME_COMPLETE (got 409 GAME_COMPLETE)
+  ok   G1: stored state unchanged after the rejected move after completion
+PASS G1 completed-game check
+exit 0 (completed-game)
+== g2-reload-and-hint-unavailable
+  ok   G2: before reload: East moved the explorer to (1,0)
+  ok   G2: after reload without re-entering the ID: position (1,0), moves 5
+  ok   G2: hint unavailable shows a clear message in the hint area (visible=true, text="Mission Control is unavailable right now. Your game is unchanged.")
+  ok   G2: game state unchanged after the hint failure
+PASS G2 check
+exit 0 (g2-reload-and-hint-unavailable)
+== g3-failures
+  ok   G3: edge move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: The explorer cannot leave the station. No move was spent; your position is unchanged. (request req-3e0110a3ea53)")
+  ok   G3: edge move keeps the request ID
+  ok   G3: edge move explains in plain language that the explorer cannot leave and no move was spent
+  ok   G3: barrier move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: A barrier blocks that way. No move was spent; your position is unchanged. (request req-df220ef1db1b)")
+  ok   G3: barrier move keeps the request ID
+  ok   G3: barrier move names the barrier and says no move was spent
+  ok   G3: blocked move left the explorer at (1,0)
+  ok   G3: save failure shows the error code SAVE_FAILED (text="SAVE_FAILED: The move could not be saved, so your position is unchanged. Try the move again. (request req-80f97623b8ce)")
+  ok   G3: save failure keeps the request ID
+  ok   G3: save failure explains that the position is unchanged and tells the player to try the move again
+  ok   G3: after the save failure the confirmed position is still (1,0)
+PASS G3 check
+exit 0 (g3-failures)
+== g3-theme
+  ok   G3: page title is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: heading is "Space Station: Escape Protocol" (got "Space Station: Escape Protocol")
+  ok   G3: hint button is labelled for Mission Control (got "Ask Mission Control")
+  ok   G3: astronaut at start (0,0) (got "astronaut")
+  ok   G3: energy core at (2,0) (got "energy-core")
+  ok   G3: space station barrier at (1,1) (got "barrier")
+  ok   G3: emergency escape pod at (2,2) (got "escape-pod")
+  ok   G3: astronaut reached the energy core cell (2,0)
+  ok   G3: score is 10 after collecting the energy core (got "10")
+PASS G3 theme check
+exit 0 (g3-theme)
+== g4-3d-scene
+  ok   G4: 3D canvas is ready (data-ready=1)
+  ok   G4: new mission: astronaut at 0,0 (got 0,0)
+  ok   G4: new mission: one barrier shown (got 1)
+  ok   G4: new mission: energy core visible (got 1)
+  ok   G4: East move: 3D astronaut at 1,0 (got 1,0)
+  ok   G4: collecting the core at 2,0 hides it in 3D (explorer 2,0, visible cores 0)
+  ok   G4: reaching the escape pod sets 3D status won (got won)
+PASS G4 check
+exit 0 (g4-3d-scene)
+== e2-practice-board
+  ok   E2: GET /api/boards/practice-6x6 is 6x6 (status 200)
+  ok   E2: GET /api/boards/reference is still the 3x3 contract board
+  ok   E2: new practice mission draws 36 tiles (got 36)
+  ok   E2: 3D view reports the 6x6 board
+  ok   E2: route wins (status won)
+  ok   E2: 4 moves left after the 20-move route (got 4)
+  ok   E2: score is 45 for the three energy cores (got 45)
+  ok   E2: 3D view shows the win
+PASS E2 check
+exit 0 (e2-practice-board)
+== e3-expedition
+  ok   E3: expedition draws 81 tiles (got 81)
+  ok   E3: 3D view reports 9x9
+  ok   E3: map name is shown (text="Expedition medium | seed 6744105494848548796 | shortest 23 | budget 27")
+  ok   E3: after reload the same session is restored
+  ok   E3: after reload the same 9x9 map is restored
+PASS E3 check
+exit 0 (e3-expedition)
+DONE

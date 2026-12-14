@@ -25,12 +25,12 @@ export async function request(path, body, fail = false) {
   return data;
 }
 
-export async function getBoard() {
-  return await request('/api/boards/reference');
+export async function getBoard(id = 'reference') {
+  return await request(`/api/boards/${encodeURIComponent(id)}`);
 }
 
-export async function createSession() {
-  return await request('/api/sessions', { boardId: 'reference' });
+export async function createSession(boardId = 'reference', difficulty = 'medium') {
+  return await request('/api/sessions', { boardId, difficulty });
 }
 
 export async function loadSession(sessionId) {

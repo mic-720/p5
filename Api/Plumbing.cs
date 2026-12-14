@@ -68,7 +68,7 @@ public static partial class Plumbing
                 var log = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Api.Errors");
                 log.LogWarning("Save failed for {RequestId}: {Reason}", context.TraceIdentifier, failure.Message);
                 context.Response.Clear();
-                await Routes.Error(context, 500, "SAVE_FAILED", "The session could not be saved; confirmed state is unchanged.")
+                await Routes.Error(context, 500, "SAVE_FAILED", "The move could not be saved, so your position is unchanged. Try the move again.")
                     .ExecuteAsync(context);
             }
             catch (Exception ex) when (!context.Response.HasStarted)

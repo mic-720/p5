@@ -1,0 +1,12 @@
+  ok   G3: edge move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: The explorer cannot leave the station. No move was spent; your position is unchanged. (request req-d2a6ec840420)")
+  ok   G3: edge move keeps the request ID
+  ok   G3: edge move explains in plain language that the explorer cannot leave and no move was spent
+  ok   G3: barrier move keeps the contract code ILLEGAL_ACTION (text="ILLEGAL_ACTION: A barrier blocks that way. No move was spent; your position is unchanged. (request req-ff745d16321f)")
+  ok   G3: barrier move keeps the request ID
+  ok   G3: barrier move names the barrier and says no move was spent
+  ok   G3: blocked move left the explorer at (1,0)
+  ok   G3: save failure shows the error code SAVE_FAILED (text="SAVE_FAILED: The move could not be saved, so your position is unchanged. Try the move again. (request req-0df43cc8ce19)")
+  ok   G3: save failure keeps the request ID
+  ok   G3: save failure explains that the position is unchanged and tells the player to try the move again
+  ok   G3: after the save failure the confirmed position is still (1,0)
+PASS G3 check

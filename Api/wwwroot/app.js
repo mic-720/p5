@@ -6,6 +6,46 @@ const $ = (selector) => document.querySelector(selector);
 let board = null;
 let confirmed = null; // the last envelope the server confirmed
 
+// E2: boards are cached by ID; each session shows the board its envelope names.
+const boards = {};
+async function boardFor(id) {
+  if (!boards[id]) boards[id] = await getBoard(id);
+  return boards[id];
+}
+
+// G4: the 3D station view. Loaded on its own, so a failure to load Three.js or WebGL leaves the 2D map working.
+let scene3d = null;
+import('./scene3d.js')
+  .then(({ initScene }) => { scene3d = initScene($('#scene3d')); $('#toggle-2d').hidden = false; render(); })
+  .catch(() => {
+    $('#scene3d').hidden = true;
+    $('#scene-note').hidden = false;
+    $('#board').hidden = false; // without WebGL the 2D map is the only view
+  });
+
+// Mode bar: each mode sets the board selector and starts a new mission on it.
+function syncModeCards() {
+  for (const card of document.querySelectorAll('[data-mode]')) {
+    card.setAttribute('aria-pressed', String(card.dataset.mode === $('#board-select').value));
+  }
+}
+for (const card of document.querySelectorAll('[data-mode]')) {
+  card.addEventListener('click', () => {
+    $('#board-select').value = card.dataset.mode;
+    syncModeCards();
+    $('#new-game').click();
+  });
+}
+$('#board-select').addEventListener('change', syncModeCards);
+syncModeCards();
+
+// The 2D map is an optional view beside nothing: it opens only on request (or when WebGL is missing).
+$('#toggle-2d').addEventListener('click', () => {
+  const grid = $('#board');
+  grid.hidden = !grid.hidden;
+  $('#toggle-2d').textContent = grid.hidden ? 'Show 2D map' : 'Hide 2D map';
+});
+
 // G2: remember only the session ID in this browser, so a reload can reload the server's state.
 // The game state itself is never stored in the browser; the server stays authoritative.
 const SESSION_KEY = 'ate.sessionId';
@@ -83,7 +123,13 @@ function cellKind(x, y, state) {
 function render() {
   const grid = $('#board');
   grid.replaceChildren();
+  if (confirmed && boards[confirmed.boardId]) board = boards[confirmed.boardId];
   const s = confirmed?.state;
+  if (board) {
+    const size = board.width > 3 ? 54 : 80;
+    grid.style.gridTemplateColumns = `repeat(${board.width}, ${size}px)`;
+    grid.style.gridTemplateRows = `repeat(${board.height}, ${size}px)`;
+  }
   if (board) {
     for (let y = 0; y < board.height; y += 1) {
       for (let x = 0; x < board.width; x += 1) {
@@ -106,6 +152,17 @@ function render() {
   show('collected', s ? (s.collected.length ? s.collected.join(', ') : 'none') : '-');
   show('status', s ? s.status : '-');
   if (confirmed) $('#session-id').value = confirmed.sessionId;
+  $('#board-name').textContent = confirmed && board ? board.name : '';
+  // HUD: mission, mode, difficulty and a moves meter, all taken from the confirmed session.
+  const boardId = confirmed?.boardId ?? '';
+  const modeName = boardId === 'reference' ? 'Classic Mission'
+    : boardId === 'practice-6x6' ? 'Training Mission'
+    : boardId.startsWith('expedition-') ? 'Expedition' : '-';
+  const level = /^expedition-(easy|medium|hard)-/.exec(boardId);
+  $('[data-field="mission"]').textContent = board && confirmed ? `${board.width}x${board.height} station` : '-';
+  $('[data-field="mode"]').textContent = modeName;
+  $('[data-field="difficulty"]').textContent = level ? level[1] : '-';
+  $('#moves-bar').style.width = s && board ? `${Math.max(0, (s.movesRemaining / board.initialMoves) * 100)}%` : '0%';
 
   // G1: a finished game shows a completion message and keeps the move controls disabled.
   const completion = $('#completion');
@@ -116,6 +173,13 @@ function render() {
       ? 'Out of moves: the astronaut is stranded on the station. Choose New mission to try again.'
       : '';
   updateMoveControls();
+  const outcome = $('#outcome');
+  outcome.hidden = !gameOver();
+  outcome.dataset.status = s?.status ?? '';
+  outcome.textContent = s?.status === 'won'
+    ? `Mission complete. Final score ${s.score}.`
+    : s?.status === 'lost' ? 'Mission failed. Out of moves. Choose New mission to try again.' : '';
+  try { scene3d?.update(board, s); } catch { /* the 2D map still shows the same state */ }
 }
 
 let busy = false;
@@ -152,17 +216,20 @@ async function perform(work) {
   setBusy(true);
   showError(null);
   try {
-    confirmed = await work();
+    const envelope = await work();
+    await boardFor(envelope.boardId);
+    confirmed = envelope;
     rememberSessionId(confirmed.sessionId);
   } catch (error) {
     showError(error); // recoverable: the previous confirmed state stays on screen
+    if (error.code === 'ILLEGAL_ACTION') { try { scene3d?.flashRejected(); } catch { /* visual only */ } }
   } finally {
     setBusy(false);
     render();
   }
 }
 
-$('#new-game').addEventListener('click', () => perform(() => createSession()));
+$('#new-game').addEventListener('click', () => perform(() => createSession($('#board-select').value, $('#difficulty-select').value)));
 $('#load-session').addEventListener('click', () => perform(() => loadSession($('#session-id').value.trim())));
 for (const button of document.querySelectorAll('[data-direction]')) {
   button.addEventListener('click', () => {
@@ -206,7 +273,9 @@ async function restoreSavedSession() {
   if (!id) return;
   setBusy(true);
   try {
-    confirmed = await loadSession(id);
+    const envelope = await loadSession(id);
+    await boardFor(envelope.boardId);
+    confirmed = envelope;
   } catch (error) {
     if (error.code === 'NOT_FOUND') {
       forgetSessionId();
@@ -220,4 +289,35 @@ async function restoreSavedSession() {
   }
 }
 
-getBoard().then((b) => { board = b; render(); return restoreSavedSession(); }).catch(showError);
+boardFor('reference').then(() => { board = boards.reference; render(); return restoreSavedSession(); }).catch(showError);
+
+// ---- Keyboard controls: WASD and arrow keys send the same moves as the on-screen buttons ----
+// The server still decides every move: a key only presses the matching button, and that button
+// is disabled while a request is running or after the game is over.
+const MOVE_KEYS = {
+  w: 'north', arrowup: 'north',
+  a: 'west', arrowleft: 'west',
+  s: 'south', arrowdown: 'south',
+  d: 'east', arrowright: 'east',
+};
+function pressFlash(button) {
+  button.classList.add('pressed');
+  setTimeout(() => button.classList.remove('pressed'), 180);
+}
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const direction = MOVE_KEYS[event.key.toLowerCase()];
+  if (!direction) return;
+  const target = event.target;
+  // Typing in the session box or any field is never a move.
+  if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+  event.preventDefault(); // no page scrolling from the arrow keys during play
+  if (event.repeat) return; // holding a key sends one move, not many
+  const button = document.querySelector(`[data-direction="${direction}"]`);
+  if (!button || button.disabled) return;
+  pressFlash(button);
+  button.click();
+});
+
+// Ambient motion pauses while the tab is in the background.
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('idle', document.hidden));

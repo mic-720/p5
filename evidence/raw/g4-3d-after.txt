@@ -1,0 +1,11 @@
+# G4 after (3D scene, camera tuned)
+# workspace: /home/satyam-kumar/p5-g4-2UCu
+  ok   G4: 3D canvas is ready (data-ready=1)
+  ok   G4: new mission: astronaut at 0,0 (got 0,0)
+  ok   G4: new mission: one barrier shown (got 1)
+  ok   G4: new mission: energy core visible (got 1)
+  ok   G4: East move: 3D astronaut at 1,0 (got 1,0)
+  ok   G4: collecting the core at 2,0 hides it in 3D (explorer 2,0, visible cores 0)
+  ok   G4: reaching the escape pod sets 3D status won (got won)
+PASS G4 check
+exit=0

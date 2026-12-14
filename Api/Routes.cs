@@ -16,8 +16,8 @@ public static class Routes
     }
 
     public static IResult GetBoard(string id, HttpContext context) =>
-        id == ReferenceBoard.Id
-            ? Results.Json(ReferenceBoard.Value, SessionMapping.Json)
+        Boards.Resolve(id) is { } board
+            ? Results.Json(board, SessionMapping.Json)
             : Error(context, 404, "NOT_FOUND", "Board not found");
 
     /// <summary>POST /api/sessions { "boardId": "reference" } -> 201 + Location + envelope.</summary>
@@ -28,10 +28,19 @@ public static class Routes
         if (body is null) return Error(context, 400, "INVALID_REQUEST", "Body must be a JSON object.");
         if (!RequestParser.TryGetString(body.Value, "boardId", out var boardId))
             return Error(context, 400, "INVALID_REQUEST", "boardId must be a string.");
-        if (boardId != ReferenceBoard.Id) return Error(context, 404, "NOT_FOUND", "Board not found");
+        // Expedition: a new seeded map per session. The seed is part of the board ID, so reloads rebuild the same map.
+        if (boardId == Expedition.Kind)
+        {
+            var difficulty = RequestParser.TryGetString(body.Value, "difficulty", out var requested) ? requested : "medium";
+            if (!Expedition.Levels.ContainsKey(difficulty))
+                return Error(context, 400, "INVALID_REQUEST", "difficulty must be easy, medium or hard.");
+            boardId = Expedition.NewBoardId(difficulty, Random.Shared.NextInt64(1, long.MaxValue));
+        }
 
-        var session = new Session(Guid.NewGuid().ToString("N"), boardId,
-            rules.Start(ReferenceBoard.Value));
+        var newBoard = Boards.Resolve(boardId);
+        if (newBoard is null) return Error(context, 404, "NOT_FOUND", "Board not found");
+
+        var session = new Session(Guid.NewGuid().ToString("N"), boardId, rules.Start(newBoard));
 
         await store.SaveAsync(session);
         return Results.Created($"/api/sessions/{session.SessionId}", session);
@@ -67,9 +76,10 @@ public static class Routes
         // Supplied training-failure flag (TRAINING_FAILURES=1 and X-Training-Failure: after-write).
         var failAfterWrite = failures.Requested(context);
 
-        var result = rules.Apply(ReferenceBoard.Value, session.State, new MoveAction(type, direction));
+        var board = Boards.Resolve(session.BoardId) ?? ReferenceBoard.Value;
+        var result = rules.Apply(board, session.State, new MoveAction(type, direction));
 
-        if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
+        if (!result.Accepted) return Error(context, 409, result.Reason!, RejectionMessage(board, session.State, direction));
 
         var updated = session with { State = result.State };
         await store.SaveAsync(updated, failAfterWrite);
@@ -86,8 +96,9 @@ public static class Routes
         var session = await store.LoadAsync(id);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 
-        var stateVersion = ReferenceBoard.Value.InitialMoves - session.State.MovesRemaining;
-        var reply = await hints.AskAsync(ReferenceBoard.Value, session.State, stateVersion, context.TraceIdentifier);
+        var board = Boards.Resolve(session.BoardId) ?? ReferenceBoard.Value;
+        var stateVersion = board.InitialMoves - session.State.MovesRemaining;
+        var reply = await hints.AskAsync(board, session.State, stateVersion, context.TraceIdentifier);
         if (reply is null)
             return Error(context, 503, "HINT_UNAVAILABLE", "The hint service is unavailable; game state is unchanged.");
 
@@ -96,6 +107,20 @@ public static class Routes
     }
 
     /// <summary>Every error carries code, message and the request's correlation ID.</summary>
+    /// <summary>
+    /// G3: says why a move was blocked. The public code stays ILLEGAL_ACTION (the contract); the message
+    /// names the cause by checking where the move would land: off the board, or onto a barrier.
+    /// </summary>
+    internal static string RejectionMessage(Board board, GameState state, string direction)
+    {
+        var (dx, dy) = Academy.Rules.Rules.Directions[direction];
+        int x = state.Position.X + dx, y = state.Position.Y + dy;
+        bool offBoard = x < 0 || y < 0 || x >= board.Width || y >= board.Height;
+        return offBoard
+            ? "The explorer cannot leave the station. No move was spent; your position is unchanged."
+            : "A barrier blocks that way. No move was spent; your position is unchanged.";
+    }
+
     public static IResult Error(HttpContext context, int status, string code, string message) =>
         Results.Json(new ErrorBody(code, message, context.TraceIdentifier), SessionMapping.Json, statusCode: status);
 }

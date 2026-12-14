@@ -27,7 +27,7 @@ done
 curl -sf "$BASE/health" >/dev/null || { echo "server did not start; see $WORKSPACE/serve.log"; exit 1; }
 
 overall=0
-for check in completed-game g2-reload-and-hint-unavailable g3-theme; do
+for check in completed-game g2-reload-and-hint-unavailable g3-failures g3-theme g4-3d-scene v1-environment; do
   node "$PROJECT_DIR/browser-tests/$check.mjs" "$BASE" 2>&1 | tee "$WORKSPACE/$check.txt"
   code=${PIPESTATUS[0]}
   echo "$check exit=$code"

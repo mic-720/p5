@@ -1,0 +1,11 @@
+# G4 before (no 3D scene yet; failing expected)
+# workspace: /home/satyam-kumar/p5-g4-VQOg
+  FAIL G4: 3D canvas is ready (data-ready=null)
+  FAIL G4: new mission: astronaut at 0,0 (got null)
+  FAIL G4: new mission: one barrier shown (got null)
+  FAIL G4: new mission: energy core visible (got null)
+  FAIL G4: East move: 3D astronaut at 1,0 (got null)
+  FAIL G4: collecting the core at 2,0 hides it in 3D (explorer null, visible cores null)
+  FAIL G4: reaching the escape pod sets 3D status won (got null)
+FAIL G4 check: 7 check(s) failed
+exit=1

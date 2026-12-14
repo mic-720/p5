@@ -1,0 +1,24 @@
+browser: Chrome 158.0.8127.88
+  info WebGL: {"webgl":true,"version":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","vendor":"Google Inc. (AMD)","renderer":"ANGLE (AMD, AMD Radeon Vega 10 Graphics (radeonsi raven ACO), OpenGL ES 3.2)"}
+  info renderer is NOT a software renderer (driver-backed)
+  ok   WebGL is available and the 3D view is ready
+  ok   Three.js renders (engine three.js r187)
+  ok   planet is painted behind the station (pixel rgb 52,81,172)
+  ok   classic mission: astronaut at (0,0), one energy core
+  ok   arrow-right moves the astronaut east to (1,0)
+  ok   D moves the astronaut east to (2,0)
+  ok   the energy core is collected and removed from the 3D view
+  ok   S moves to (0,1)
+  ok   moving into the barrier at (1,1) is refused and changes nothing ("illegal_action: a barrier blocks that way. no move was spent; your pos")
+  ok   the 3D astronaut stays on (0,1) after the refused move
+  ok   win: status "won" (won)
+  ok   win: completion banner shown ("Mission complete")
+  ok   training board is 6x6 (6x6)
+  ok   6x6: S moves to (0,1)
+  ok   6x6: east from (0,0) hits the barrier at (1,0) and is refused
+  ok   expedition board is 9x9 (9x9)
+  ok   expedition: a legal move changes the position (from (0,1))
+  info measured frame rate on the 9x9 board: 60.3 fps (requestAnimationFrame, 3 s)
+  info expected responses seen: 5 (refused moves 409, missing /favicon.ico 404)
+  ok   no unexpected page, console or HTTP errors
+final real-browser: all checks passed

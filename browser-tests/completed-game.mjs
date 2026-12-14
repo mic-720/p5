@@ -1,3 +1,4 @@
+import { launchOptions } from './launch.mjs';
 // G1 acceptance check (browser): a completed game shows a completion message, disables the
 // move controls, and the API rejects a further move without changing stored state.
 //
@@ -25,11 +26,11 @@ function check(condition, message) {
 }
 
 const directions = ['north', 'east', 'south', 'west'];
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 try {
   const page = await browser.newPage();
   await page.goto(base);
-  await page.waitForSelector('.cell');
+  await page.waitForSelector('.cell', { state: 'attached' });
   const idle = () => page.waitForSelector('#busy', { state: 'hidden' });
   const click = async (selector) => { await page.click(selector); await idle(); };
 

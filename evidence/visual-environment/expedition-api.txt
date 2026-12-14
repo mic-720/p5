@@ -1,0 +1,59 @@
+  ok   EXP: new easy expedition session created (status 201)
+  ok   EXP: expedition-easy-5876376246432711408: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-easy-5876376246432711408: exit reachable after all cores (shortest 26), budget 32 allows it
+  ok   EXP: expedition-easy-5876376246432711408: easy route is at least 14 moves (got 26)
+  ok   EXP: expedition-easy-5876376246432711408: the same ID returns the same map (determinism)
+  ok   EXP: legal move north is accepted and spends one move
+  ok   EXP: a blocked move (west) is refused with ILLEGAL_ACTION
+  ok   EXP: a refused move does not change the stored state or spend a move
+  ok   EXP: new medium expedition session created (status 201)
+  ok   EXP: expedition-medium-6981479473651331160: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-medium-6981479473651331160: exit reachable after all cores (shortest 22), budget 26 allows it
+  ok   EXP: expedition-medium-6981479473651331160: medium route is at least 18 moves (got 22)
+  ok   EXP: new hard expedition session created (status 201)
+  ok   EXP: expedition-hard-7845948484336817818: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-hard-7845948484336817818: exit reachable after all cores (shortest 25), budget 28 allows it
+  ok   EXP: expedition-hard-7845948484336817818: hard route is at least 22 moves (got 25)
+  ok   EXP: new easy expedition session created (status 201)
+  ok   EXP: expedition-easy-6102171549859964894: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-easy-6102171549859964894: exit reachable after all cores (shortest 23), budget 29 allows it
+  ok   EXP: expedition-easy-6102171549859964894: easy route is at least 14 moves (got 23)
+  ok   EXP: new medium expedition session created (status 201)
+  ok   EXP: expedition-medium-2741647730321523067: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-medium-2741647730321523067: exit reachable after all cores (shortest 24), budget 28 allows it
+  ok   EXP: expedition-medium-2741647730321523067: medium route is at least 18 moves (got 24)
+  ok   EXP: new hard expedition session created (status 201)
+  ok   EXP: expedition-hard-1073759421897953641: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-hard-1073759421897953641: exit reachable after all cores (shortest 25), budget 28 allows it
+  ok   EXP: expedition-hard-1073759421897953641: hard route is at least 22 moves (got 25)
+  ok   EXP: new easy expedition session created (status 201)
+  ok   EXP: expedition-easy-2540886917622297802: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-easy-2540886917622297802: exit reachable after all cores (shortest 19), budget 25 allows it
+  ok   EXP: expedition-easy-2540886917622297802: easy route is at least 14 moves (got 19)
+  ok   EXP: new medium expedition session created (status 201)
+  ok   EXP: expedition-medium-855332456663280458: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-medium-855332456663280458: exit reachable after all cores (shortest 22), budget 26 allows it
+  ok   EXP: expedition-medium-855332456663280458: medium route is at least 18 moves (got 22)
+  ok   EXP: new hard expedition session created (status 201)
+  ok   EXP: expedition-hard-2541214686790610578: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-hard-2541214686790610578: exit reachable after all cores (shortest 26), budget 29 allows it
+  ok   EXP: expedition-hard-2541214686790610578: hard route is at least 22 moves (got 26)
+  ok   EXP: new easy expedition session created (status 201)
+  ok   EXP: expedition-easy-2291030628390592121: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-easy-2291030628390592121: exit reachable after all cores (shortest 17), budget 23 allows it
+  ok   EXP: expedition-easy-2291030628390592121: easy route is at least 14 moves (got 17)
+  ok   EXP: new medium expedition session created (status 201)
+  ok   EXP: expedition-medium-2027626669959377884: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-medium-2027626669959377884: exit reachable after all cores (shortest 20), budget 24 allows it
+  ok   EXP: expedition-medium-2027626669959377884: medium route is at least 18 moves (got 20)
+  ok   EXP: new hard expedition session created (status 201)
+  ok   EXP: expedition-hard-23250580463740892: 9x9, start/exit/cores legal and distinct
+  ok   EXP: expedition-hard-23250580463740892: exit reachable after all cores (shortest 28), budget 31 allows it
+  ok   EXP: expedition-hard-23250580463740892: hard route is at least 22 moves (got 28)
+  ok   EXP: all 12 generated maps are different (uniqueness)
+  info EXP: easy shortest routes: 26, 23, 19, 17
+  info EXP: medium shortest routes: 22, 24, 22, 20
+  info EXP: hard shortest routes: 25, 25, 26, 28
+  ok   EXP: an unknown difficulty is refused with 400 INVALID_REQUEST
+  ok   EXP: the 3x3 reference board is unchanged
+PASS EXP check

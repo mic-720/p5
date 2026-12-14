@@ -7,51 +7,98 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <header class="title-bar">
-      <h1>Space Station: Escape Protocol</h1>
-      <p class="lead">The power has failed. An astronaut must collect the energy core and reach the emergency escape pod before the moves run out. The server decides every move and keeps the record.</p>
+  <div class="space-bg" aria-hidden="true">
+    <div class="nebula"></div>
+    <div class="planet"></div>
+    <div class="stars far"></div>
+    <div class="stars mid"></div>
+    <div class="stars near"></div>
+    <div class="dust"></div>
+    <div class="shooting"></div>
+  </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Space Station: Escape Protocol</h1>
+        <p id="board-name" class="board-name"></p>
+      </div>
+      <div class="session">
+        <button id="new-game" type="button">New mission</button>
+        <label>Session <input id="session-id" autocomplete="off" spellcheck="false" size="22"></label>
+        <button id="load-session" type="button">Load session</button>
+      </div>
     </header>
 
-    <section class="controls" aria-label="Session">
-      <button id="new-game" type="button">New mission</button>
-      <label>Session ID <input id="session-id" autocomplete="off" spellcheck="false" size="34"></label>
-      <button id="load-session" type="button">Load session</button>
-    </section>
-
-    <section class="play">
+    <section class="stage" aria-label="Game">
       <div class="station">
-        <h2>Space station map</h2>
-        <div id="board" class="board" role="grid" aria-label="Space station map"></div>
-      </div>
-      <div class="side">
-        <div class="moves" aria-label="Moves">
-          <button data-direction="north" type="button">&#9650; North</button>
-          <button data-direction="west" type="button">&#9664; West</button>
-          <button data-direction="east" type="button">East &#9654;</button>
-          <button data-direction="south" type="button">&#9660; South</button>
+        <canvas id="scene3d" class="scene" role="img" aria-label="3D view of the space station: the astronaut, barrier, energy core and escape pod" data-ready="0"></canvas>
+        <div id="outcome" class="outcome" role="status" hidden></div>
+        <p id="scene-note" class="scene-note" hidden>The 3D view needs WebGL, which this browser does not provide. The 2D map shows the same state.</p>
+        <div class="map-2d">
+          <button id="toggle-2d" class="toggle" type="button" hidden>Show 2D map</button>
+          <div id="board" class="board" role="grid" aria-label="Space station map" hidden></div>
         </div>
-
-        <section class="mission-control" aria-labelledby="mc-title">
-          <h2 id="mc-title">Mission Control</h2>
-          <button id="hint" type="button">Ask Mission Control</button>
-          <p id="hint-result" class="hint" hidden></p>
-        </section>
-
-        <p id="completion" class="completion" role="status" hidden></p>
-        <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (needs TRAINING_FAILURES=1)</label>
-        <dl id="state" class="state">
-          <dt>Position</dt><dd data-field="position">-</dd>
-          <dt>Moves remaining</dt><dd data-field="movesRemaining">-</dd>
-          <dt>Score</dt><dd data-field="score">-</dd>
-          <dt>Energy cores collected</dt><dd data-field="collected">-</dd>
-          <dt>Status</dt><dd data-field="status">-</dd>
-        </dl>
-        <p id="busy" class="busy" hidden>Waiting for the server...</p>
-        <p id="error" class="error" role="alert" hidden></p>
+      </div>
+      <div class="moves" aria-label="Moves">
+        <button data-direction="north" type="button">&#9650; North</button>
+        <button data-direction="west" type="button">&#9664; West</button>
+        <button data-direction="east" type="button">East &#9654;</button>
+        <button data-direction="south" type="button">&#9660; South</button>
       </div>
     </section>
-  </main>
+
+    <aside class="hud" aria-label="Mission status">
+      <h2>Mission status</h2>
+      <dl id="mission-info" class="state mission-info">
+        <dt>Mission</dt><dd data-field="mission">-</dd>
+        <dt>Mode</dt><dd data-field="mode">-</dd>
+        <dt>Difficulty</dt><dd data-field="difficulty">-</dd>
+      </dl>
+      <div class="moves-meter" aria-label="Moves remaining"><span id="moves-bar"></span></div>
+      <dl id="state" class="state">
+        <dt>Position</dt><dd data-field="position">-</dd>
+        <dt>Moves left</dt><dd data-field="movesRemaining">-</dd>
+        <dt>Score</dt><dd data-field="score">-</dd>
+        <dt>Energy cores</dt><dd data-field="collected">-</dd>
+        <dt>Status</dt><dd data-field="status">-</dd>
+      </dl>
+      <p id="completion" class="completion" role="status" hidden></p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p id="busy" class="busy" hidden>Waiting for the server...</p>
+
+      <section class="mission-control" aria-labelledby="mc-title">
+        <h2 id="mc-title">Mission Control</h2>
+        <button id="hint" type="button">Ask Mission Control</button>
+        <p id="hint-result" class="hint" hidden></p>
+      </section>
+
+      <section class="info keys">
+        <h2>Controls</h2>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>&uarr;</kbd><kbd>&larr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> move the astronaut. Blocked moves cost nothing.</p>
+      </section>
+      <section class="info">
+        <h2>Objective</h2>
+        <p>Collect every energy core, then reach the escape pod before the moves run out. A blocked move costs nothing. The server decides every move.</p>
+      </section>
+      <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (demo; needs TRAINING_FAILURES=1)</label>
+    </aside>
+
+    <nav class="modes" aria-label="Mission modes">
+      <button class="mode" type="button" data-mode="reference" aria-pressed="true">
+        <strong>Classic Mission</strong><span>3&times;3 official reference contract</span>
+      </button>
+      <button class="mode" type="button" data-mode="practice-6x6" aria-pressed="false">
+        <strong>Training Mission</strong><span>6&times;6 practice board, 24 moves</span>
+      </button>
+      <button class="mode" type="button" data-mode="expedition" aria-pressed="false">
+        <strong>Expedition</strong><span>New seeded 9&times;9 map every time</span>
+      </button>
+      <div class="mode-setup">
+        <label>Board <select id="board-select"><option value="reference">3&times;3 reference board</option><option value="practice-6x6">6&times;6 practice board</option><option value="expedition">Expedition (new 9&times;9 map)</option></select></label>
+        <label>Difficulty <select id="difficulty-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+      </div>
+    </nav>
+  </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>
