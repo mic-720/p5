@@ -1,0 +1,16 @@
+# Build output and local state must not enter the image.
+**/bin/
+**/obj/
+publish/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/node_modules/
+.git/
+evidence/
+browser-tests/
+api-tests/
+scripts/
+Containerfile
+Dockerfile
+.dockerignore
